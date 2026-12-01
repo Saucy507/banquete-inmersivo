@@ -1,0 +1,56 @@
+/* Estilos compartidos de la experiencia: verde Chiriquí, crema, azafrán y terracota */
+:root{
+  --verde:#14352b;--verde-2:#1f5c46;--crema:#f6efe2;--azafran:#e8a33d;--terracota:#c4532d;--terracota-2:#a8431f;
+  --tinta:#1b1a17;--sombra:rgba(10,24,19,.86);
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+.a-enter-vr,.a-enter-ar{display:none!important}
+html,body{height:100%}
+body{margin:0;font:16px/1.5 "Nunito Sans",system-ui,sans-serif;background:var(--verde);color:var(--crema)}
+h1,h2,h3{font-family:"Bitter",Georgia,serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+button,.boton{font:700 15px/1 "Nunito Sans",system-ui,sans-serif;border:0;border-radius:12px;cursor:pointer;
+  padding:13px 18px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.boton-principal{background:var(--terracota);color:#fff}
+.boton-principal:hover{background:var(--terracota-2)}
+.boton-suave{background:rgba(246,239,226,.12);color:var(--crema);border:1px solid rgba(246,239,226,.28)}
+.boton-suave:hover{background:rgba(246,239,226,.2)}
+button:focus-visible,.boton:focus-visible{outline:3px solid var(--azafran);outline-offset:2px}
+
+/* Botón de volver: siempre por encima de cualquier capa (corrección H3 del Lab 15) */
+.volver{position:fixed;z-index:60;top:calc(12px + env(safe-area-inset-top,0px));left:calc(12px + env(safe-area-inset-left,0px));
+  background:var(--terracota);color:#fff;padding:9px 14px;min-height:40px;border-radius:10px;font-size:14px}
+
+/* Capas sobre la escena */
+.capa{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;background:rgba(10,24,19,.78)}
+.tarjeta{background:var(--sombra);border:1px solid rgba(246,239,226,.16);border-radius:16px;padding:20px;max-width:460px;width:100%;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.tarjeta h2{font-size:26px;margin-bottom:8px}
+.tarjeta p{margin:0 0 14px;color:#e9e1d1}
+.tarjeta ol{margin:0 0 16px;padding-left:20px}
+.acciones{display:flex;flex-wrap:wrap;gap:10px}
+
+.hud{position:fixed;z-index:40;top:calc(12px + env(safe-area-inset-top,0px));right:calc(12px + env(safe-area-inset-right,0px));
+  background:var(--sombra);border-radius:12px;padding:8px 12px;font-size:14px;max-width:60vw}
+.hud b{color:var(--azafran)}
+.puntitos{display:flex;gap:5px;margin-top:6px}
+.puntitos i{width:10px;height:10px;border-radius:50%;background:rgba(246,239,226,.25)}
+.puntitos i.si{background:var(--azafran)}
+
+.panel{position:fixed;z-index:45;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));
+  width:min(560px,calc(100vw - 24px));background:var(--sombra);border-radius:14px;padding:14px 16px 16px;border-left:5px solid var(--azafran)}
+.panel h3{font-size:20px;margin:0 36px 6px 0;color:var(--azafran)}
+.panel p{margin:0;font-size:15px}
+.cerrar{position:absolute;top:8px;right:8px;width:34px;height:34px;min-height:34px;padding:0;background:var(--terracota);color:#fff;border-radius:9px}
+
+.barra{position:fixed;z-index:44;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+  display:flex;gap:8px;overflow-x:auto;background:linear-gradient(transparent,rgba(10,24,19,.9) 35%);scroll-snap-type:x proximity}
+.barra button{flex:0 0 auto;scroll-snap-align:start;background:rgba(246,239,226,.14);color:var(--crema);border:1px solid rgba(246,239,226,.25);padding:10px 14px;min-height:42px}
+.barra button.aqui{background:var(--azafran);color:var(--tinta);border-color:var(--azafran)}
+.barra button.cotizar{background:var(--terracota);border-color:var(--terracota);color:#fff}
+
+.fundido{position:fixed;inset:0;z-index:55;background:#0b1a14;opacity:0;pointer-events:none;transition:opacity .25s}
+.fundido.activo{opacity:1}
+.aviso{position:fixed;z-index:42;left:50%;top:calc(64px + env(safe-area-inset-top,0px));transform:translateX(-50%);
+  background:var(--sombra);padding:8px 14px;border-radius:10px;font-size:14px;max-width:calc(100vw - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){.fundido{transition:none}}

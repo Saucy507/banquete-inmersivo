@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catálogo vivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bitter:wght@700&family=Nunito+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+<style>
+body{background:#000}
+.hint{bottom:calc(84px + env(safe-area-inset-bottom,0px));top:auto}
+.marco{position:fixed;z-index:41;left:50%;top:46%;transform:translate(-50%,-50%);width:min(62vw,300px);aspect-ratio:3/4;
+  border:3px dashed rgba(246,239,226,.8);border-radius:14px;pointer-events:none}
+.tarjeta a{color:var(--azafran)}
+</style>
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+<script src="buffet.js"></script>
+</head>
+<body>
+<a class="boton volver" href="index.html">← Inicio</a>
+
+<!-- Paso 1: explicación antes de pedir la cámara -->
+<div class="capa" id="intro">
+  <div class="tarjeta">
+    <h2>Catálogo vivo</h2>
+    <p>Apunta la cámara a la página 1 del catálogo impreso y sobre ella aparecerá una línea de buffet en 3D con el plato servido.</p>
+    <ol>
+      <li>Toca «Activar cámara» y permite el acceso.</li>
+      <li>Encuadra toda la página dentro del recuadro.</li>
+      <li>Toca cada tapa para abrirla y ver la comida.</li>
+    </ol>
+    <p>¿No tienes el catálogo? <a href="assets/marcador/marcador.png" target="_blank" rel="noopener">Abre la página</a> en otra pantalla o imprímela.</p>
+    <div class="acciones">
+      <button class="boton-principal" id="activar">Activar cámara</button>
+      <a class="boton boton-suave" href="visor.html">Ver en 3D sin cámara</a>
+    </div>
+  </div>
+</div>
+
+<!-- Cargando -->
+<div class="capa" id="cargando" hidden><div class="tarjeta"><h2>Abriendo la cámara…</h2><p>Si el navegador pregunta, toca «Permitir».</p></div></div>
+
+<!-- Error de cámara: nunca carga infinita (corrección H1 del Lab 15) -->
+<div class="capa" id="error" hidden>
+  <div class="tarjeta">
+    <h2>No se pudo abrir la cámara</h2>
+    <p id="error-motivo">El permiso de cámara fue negado o la cámara no está disponible.</p>
+    <ol>
+      <li>Toca el candado junto a la dirección y permite la <b>Cámara</b>.</li>
+      <li>Cierra otras apps que estén usando la cámara.</li>
+      <li>Vuelve a intentarlo.</li>
+    </ol>
+    <div class="acciones">
+      <button class="boton-principal" id="reintentar">Reintentar</button>
+      <a class="boton boton-suave" href="visor.html">Ver en 3D sin cámara</a>
+      <a class="boton boton-suave" href="index.html">Volver al inicio</a>
+    </div>
+  </div>
+</div>
+
+<div class="marco" id="marco" hidden></div>
+<div class="aviso hint" id="hint" hidden>Apunta a la página del catálogo</div>
+<div class="panel" id="panel" hidden><button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button><h3 id="panel-titulo"></h3><p id="panel-texto"></p></div>
+<nav class="barra" id="barra" hidden>
+  <button id="abrir-todas">Abrir tapas</button>
+  <a class="boton" href="visor.html" style="background:rgba(246,239,226,.14);color:var(--crema);border:1px solid rgba(246,239,226,.25)">Ver en 3D</a>
+  <a class="boton cotizar" id="cotizar" style="background:var(--terracota);color:#fff">Cotizar mi evento</a>
+</nav>
+
+<a-scene id="escena" mindar-image="imageTargetSrc: assets/marcador/marcador.mind; autoStart: false; uiLoading: no; uiScanning: no; uiError: no; filterMinCF: 0.0001; filterBeta: 0.001"
+  color-space="sRGB" renderer="colorManagement: true; physicallyCorrectLights: false" vr-mode-ui="enabled: false"
+  device-orientation-permission-ui="enabled: false" embedded>
+  <a-assets timeout="15000">
+    <img id="t-info-servicio" src="assets/texturas/info-servicio.png">
+    <img id="t-info-cotiza" src="assets/texturas/info-cotiza.png">
+    <a-asset-item id="m-chafing-base" src="assets/modelos/chafing-base.glb"></a-asset-item>
+    <a-asset-item id="m-chafing-tapa" src="assets/modelos/chafing-tapa.glb"></a-asset-item>
+    <a-asset-item id="m-plato" src="assets/modelos/plato.glb"></a-asset-item>
+  </a-assets>
+  <a-entity light="type: ambient; intensity: 0.8"></a-entity>
+  <a-entity light="type: directional; intensity: 0.8" position="0 2 2"></a-entity>
+  <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 100"></a-camera>
+  <a-entity id="objetivo" mindar-image-target="targetIndex: 0">
+    <!-- Elemento informativo 1: tarjeta del servicio, de pie detrás del buffet -->
+    <a-plane src="#t-info-servicio" position="0 0.52 0.32" width="0.9" height="0.45" material="shader: flat"></a-plane>
+    <!-- Buffet de pie sobre la página -->
+    <a-entity id="anclaje" position="0 -0.05 0.02" rotation="90 0 0" scale="0.42 0.42 0.42"></a-entity>
+    <!-- Elemento informativo 2: aviso para cotizar, acostado al pie de la página -->
+    <a-plane src="#t-info-cotiza" class="clickable" id="info-cotiza" position="0 -0.58 0.01" width="0.8" height="0.4" material="shader: flat"></a-plane>
+  </a-entity>
+</a-scene>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const escena = $("escena");
+let temporizador = null, listo = false;
+
+const b = window.Buffet.buffet($("anclaje"), { cantidad: 3, mesa: false, plato: true,
+  alAbrir: (c) => { $("panel-titulo").textContent = c; $("panel-texto").textContent = "Así llega a tu evento: caliente en el chafing dish y servido en el plato de cada invitado."; $("panel").hidden = false; } });
+if (b.plato) b.plato.setAttribute("position", "0 0.002 0.5");
+
+$("cotizar").href = window.enlaceWhatsApp("Vi el catálogo vivo en realidad aumentada.");
+$("info-cotiza").addEventListener("click", () => { location.href = $("cotizar").href; });
+$("cerrar").onclick = () => { $("panel").hidden = true; };
+$("abrir-todas").onclick = () => {
+  const abrir = b.piezas.some(p => p.tapa.dataset.abierta !== "1");
+  b.piezas.forEach(p => { if ((p.tapa.dataset.abierta === "1") !== abrir) window.Buffet.alternar(p.tapa); });
+  $("abrir-todas").textContent = abrir ? "Cerrar tapas" : "Abrir tapas";
+};
+
+function mostrarError(motivo) {
+  clearTimeout(temporizador);
+  $("cargando").hidden = true; $("intro").hidden = true; $("marco").hidden = true; $("hint").hidden = true;
+  if (motivo) $("error-motivo").textContent = motivo;
+  $("error").hidden = false;
+}
+
+function sistema() { return escena.systems["mindar-image-system"]; }
+
+function iniciar() {
+  $("intro").hidden = true; $("error").hidden = true; $("cargando").hidden = false; listo = false;
+  if (!window.isSecureContext) return mostrarError("La cámara solo funciona en páginas seguras (https://). Abre la experiencia desde su enlace publicado.");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return mostrarError("Este navegador no permite usar la cámara. Prueba con Chrome en Android o Safari en iPhone.");
+  clearTimeout(temporizador);
+  temporizador = setTimeout(() => { if (!listo) { try { sistema().stop(); } catch (e) {} mostrarError("La cámara tardó demasiado en responder."); } }, 20000);
+  const arrancar = () => { try { sistema().start(); } catch (e) { mostrarError("No se pudo iniciar la realidad aumentada."); } };
+  escena.hasLoaded ? arrancar() : escena.addEventListener("loaded", arrancar, { once: true });
+}
+
+escena.addEventListener("arReady", () => {
+  listo = true; clearTimeout(temporizador);
+  $("cargando").hidden = true; $("marco").hidden = false; $("hint").hidden = false; $("barra").hidden = false;
+});
+escena.addEventListener("arError", () => mostrarError());
+$("objetivo").addEventListener("targetFound", () => { $("marco").hidden = true; $("hint").hidden = true; });
+$("objetivo").addEventListener("targetLost", () => { $("marco").hidden = false; $("hint").hidden = false; });
+
+$("activar").onclick = iniciar;
+$("reintentar").onclick = () => { try { sistema().stop(); } catch (e) {} iniciar(); };
+}
+</script>
+</body>
+</html>
