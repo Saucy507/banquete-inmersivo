@@ -10,6 +10,26 @@
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
 <script src="buffet.js"></script>
+<script>
+/* Etiqueta dibujada en un canvas (admite tildes y ñ con las fuentes del sistema) */
+AFRAME.registerComponent("etiqueta", {
+  schema: { texto: { default: "" }, alto: { default: 0.32 } },
+  init: function () {
+    const c = document.createElement("canvas"), ctx = c.getContext("2d");
+    const fuente = "700 64px 'Nunito Sans', system-ui, sans-serif";
+    ctx.font = fuente;
+    const w = Math.ceil(ctx.measureText(this.data.texto).width) + 72, h = 112;
+    c.width = w; c.height = h;
+    ctx.font = fuente;
+    ctx.fillStyle = "rgba(20,53,43,0.9)"; ctx.beginPath(); ctx.roundRect(0, 0, w, h, 56); ctx.fill();
+    ctx.fillStyle = "#f6efe2"; ctx.textBaseline = "middle"; ctx.fillText(this.data.texto, 36, h / 2 + 4);
+    const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+    const alto = this.data.alto, ancho = alto * w / h;
+    this.el.setObject3D("mesh", new THREE.Mesh(new THREE.PlaneGeometry(ancho, alto),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthTest: false })));
+  }
+});
+</script>
 </head>
 <body>
 <a class="boton volver" href="index.html">← Inicio</a>
@@ -22,11 +42,11 @@
 <div class="capa" id="intro">
   <div class="tarjeta">
     <h2>Del fogón al evento</h2>
-    <p>Recorre la cocina donde se preparan nuestros banquetes y luego mira cómo se monta el buffet en el salón.</p>
+    <p>Recorre en 360° una cocina real donde se preparan los banquetes y luego mira cómo se monta el buffet en el salón.</p>
     <ol>
       <li><b>Mira alrededor:</b> mueve el celular o arrastra con el dedo.</li>
-      <li><b>Desplázate:</b> toca un círculo naranja del piso, mantén la mirada sobre él 1,5 s, o usa los botones de abajo.</li>
-      <li>Visita los 7 puntos: entrada, nevera, estufas, bandejas, despensa, despacho y salón.</li>
+      <li><b>Explora:</b> toca un punto naranja, mantén la mirada sobre él 1,5 s, o usa los botones de abajo.</li>
+      <li>Visita los 7 puntos: entrada, nevera, estufa, despensa, bandejas, despacho y salón.</li>
     </ol>
     <div class="acciones">
       <button class="boton-principal" id="iniciar">Iniciar recorrido</button>
@@ -47,39 +67,30 @@
 <a-scene id="escena" renderer="antialias: true; colorManagement: true" vr-mode-ui="enabled: false"
   device-orientation-permission-ui="enabled: false" loading-screen="dotsColor: #e8a33d; backgroundColor: #14352b"
   cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 40">
-  <a-assets timeout="15000">
-    <img id="t-piso" src="assets/texturas/piso.jpg">
-    <img id="t-azulejo" src="assets/texturas/azulejo.jpg">
-    <img id="t-madera" src="assets/texturas/madera.jpg">
-    <img id="t-acero" src="assets/texturas/acero.jpg">
-    <img id="t-salon" src="assets/texturas/salon.jpg">
-    <img id="t-pizarra" src="assets/texturas/pizarra.png">
-    <img id="t-letrero" src="assets/texturas/letrero-negocio.png">
-    <img id="t-nevera" src="assets/texturas/cartel-nevera.png">
-    <img id="t-estufas" src="assets/texturas/cartel-estufas.png">
-    <img id="t-bandejas" src="assets/texturas/cartel-bandejas.png">
-    <img id="t-despensa" src="assets/texturas/cartel-despensa.png">
-    <img id="t-despacho" src="assets/texturas/cartel-despacho.png">
-    <img id="t-al-evento" src="assets/texturas/cartel-al-evento.png">
-    <img id="t-evento" src="assets/texturas/cartel-evento.png">
+  <a-assets timeout="20000">
+    <!-- Fotos 360° reales (Poly Haven, CC0): cocina «Blinds» y salón «Warm Restaurant» -->
+    <img id="f-cocina" src="assets/360/cocina.jpg" crossorigin="anonymous">
+    <img id="f-salon" src="assets/360/salon.jpg" crossorigin="anonymous">
     <a-asset-item id="m-chafing-base" src="assets/modelos/chafing-base.glb"></a-asset-item>
     <a-asset-item id="m-chafing-tapa" src="assets/modelos/chafing-tapa.glb"></a-asset-item>
     <a-asset-item id="m-plato" src="assets/modelos/plato.glb"></a-asset-item>
   </a-assets>
 
-  <a-entity light="type: ambient; color: #fff3e0; intensity: 0.42"></a-entity>
-  <a-entity light="type: hemisphere; color: #fff8ec; groundColor: #7a4a30; intensity: 0.45"></a-entity>
-  <a-entity light="type: directional; color: #fff; intensity: 0.55" position="-2 4 2"></a-entity>
+  <!-- El centro de la foto queda al frente del visitante -->
+  <a-sky id="cielo" src="#f-cocina" rotation="0 -90 0"></a-sky>
 
-  <a-entity id="cocina"></a-entity>
-  <a-entity id="salon"></a-entity>
-  <a-entity id="aros"></a-entity>
+  <a-entity light="type: ambient; color: #fff3e0; intensity: 0.7"></a-entity>
+  <a-entity light="type: directional; intensity: 0.7" position="1 3 2"></a-entity>
 
-  <a-entity id="rig" position="0 0 2.7">
+  <a-entity id="puntos"></a-entity>
+  <!-- Buffet 3D montado sobre la foto del salón -->
+  <a-entity id="montaje" visible="false" position="0 0 -3"></a-entity>
+
+  <a-entity id="rig">
     <a-entity id="camara" camera="fov: 72" position="0 1.6 0"
       look-controls="magicWindowTrackingEnabled: true; touchEnabled: true; mouseEnabled: true">
-      <!-- Cursor de mirada: mantener 1,5 s sobre un círculo para moverse -->
-      <a-entity id="mira" cursor="fuse: true; fuseTimeout: 1500; rayOrigin: entity" raycaster="objects: .aro; far: 12"
+      <!-- Cursor de mirada: mantener 1,5 s sobre un punto para abrirlo -->
+      <a-entity id="mira" cursor="fuse: true; fuseTimeout: 1500; rayOrigin: entity" raycaster="objects: .punto; far: 12"
         position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
         material="color: #f6efe2; shader: flat; opacity: 0.9; transparent: true"
         animation__fuse="property: scale; from: 1 1 1; to: 0.35 0.35 0.35; dur: 1500; startEvents: fusing"
@@ -91,168 +102,45 @@
 <script>
 {
 const { crear, v } = window.Buffet;
-const cocina = document.getElementById("cocina");
-const salon = document.getElementById("salon");
-const ACERO = "src: #t-acero; color: #d9dde2; metalness: 0.6; roughness: 0.35";
-const ACERO_OSC = "color: #3b3d40; metalness: 0.5; roughness: 0.5";
-
-const caja = (p, pos, w, h, d, mat, extra) => crear(p, "a-box", Object.assign({ position: pos, width: w, height: h, depth: d, material: mat }, extra));
-const cil = (p, pos, r, h, mat, extra) => crear(p, "a-cylinder", Object.assign({ position: pos, radius: r, height: h, material: mat, "segments-radial": 24 }, extra));
-const cartel = (p, pos, rot, w, h, src, extra) => crear(p, "a-plane", Object.assign({ position: pos, rotation: rot, width: w, height: h, material: "src: " + src + "; shader: flat" }, extra));
-
-// ---------- Cocina (9 m × 7 m) ----------
-function pared(p, x, z, largo, giro) {
-  crear(p, "a-plane", { position: v(x, 0.7, z), rotation: v(0, giro, 0), width: largo, height: 1.4,
-    material: "src: #t-azulejo; repeat: " + (largo / 1.4).toFixed(2) + " 1; roughness: 0.6" });
-  crear(p, "a-plane", { position: v(x, 2.2, z), rotation: v(0, giro, 0), width: largo, height: 1.6, material: "color: #efe4cf; roughness: 1" });
-}
-crear(cocina, "a-plane", { position: "0 0 0", rotation: "-90 0 0", width: 9, height: 7, material: "src: #t-piso; repeat: 4.5 3.5; roughness: 0.9" });
-crear(cocina, "a-plane", { position: "0 3 0", rotation: "90 0 0", width: 9, height: 7, material: "color: #e9dfcd; roughness: 1" });
-pared(cocina, 0, -3.5, 9, 0); pared(cocina, 0, 3.5, 9, 180); pared(cocina, -4.5, 0, 7, 90); pared(cocina, 4.5, 0, 7, -90);
-for (let i = 0; i < 5; i++) caja(cocina, v(0, 2.9, -2.8 + i * 1.4), 9, 0.18, 0.16, "src: #t-madera; roughness: 0.8");
-
-// Puerta de entrada y pizarra de pedidos (pared del frente)
-caja(cocina, "0 1.05 3.47", 1.0, 2.1, 0.06, "src: #t-madera; color: #8a5a36");
-cil(cocina, "0.38 1.0 3.42", 0.03, 0.06, "color: #c9a23a; metalness: 0.8", { rotation: "90 0 0" });
-cartel(cocina, "-2.3 1.65 3.46", "0 180 0", 1.5, 1.0, "#t-pizarra");
-
-// Ventana y letrero del negocio
-crear(cocina, "a-plane", { position: "-4.47 1.85 -2.2", rotation: "0 90 0", width: 1.4, height: 1.0, material: "color: #cfe9f6; shader: flat" });
-caja(cocina, "-4.45 1.85 -2.2", 0.06, 1.1, 0.06, "src: #t-madera");
-caja(cocina, "-4.45 1.85 -2.2", 0.06, 0.06, 1.5, "src: #t-madera");
-cartel(cocina, "-3.0 2.45 -3.46", "0 0 0", 2.55, 0.43, "#t-letrero");
-
-// Nevera y congelador (pared izquierda)
-[-0.5, 0.45].forEach((z, i) => {
-  caja(cocina, v(-4.05, 1.0, z), 0.75, 2.0, 0.88, ACERO);
-  caja(cocina, v(-3.67, i ? 1.35 : 1.0, z + 0.3), 0.04, i ? 0.6 : 1.0, 0.05, ACERO_OSC);
-  if (i) caja(cocina, v(-3.665, 1.2, z), 0.01, 0.02, 0.86, ACERO_OSC);
-});
-cartel(cocina, "-4.46 2.35 0", "0 90 0", 1.6, 0.4, "#t-nevera");
-// Fregadero
-caja(cocina, "-4.1 0.45 2.3", 0.7, 0.9, 1.4, ACERO);
-caja(cocina, "-4.1 0.91 2.3", 0.5, 0.02, 0.6, "color: #6d7378; metalness: 0.7; roughness: 0.3");
-cil(cocina, "-4.38 1.08 2.3", 0.02, 0.35, ACERO_OSC);
-
-// Estufas industriales con ollas (pared del fondo)
-caja(cocina, "-0.2 0.45 -3.05", 2.7, 0.9, 0.85, "color: #2f3133; metalness: 0.4; roughness: 0.6");
-caja(cocina, "-0.2 0.92 -3.05", 2.7, 0.04, 0.85, ACERO_OSC);
-[-1.05, -0.05, 0.95].forEach((x, i) => {
-  cil(cocina, v(x, 0.95, -3.05), 0.17, 0.02, "color: #17181a");
-  const llama = crear(cocina, "a-cone", { position: v(x, 1.0, -3.05), "radius-bottom": 0.14, "radius-top": 0.02, height: 0.07,
-    material: "color: #3d7bff; emissive: #2a5cff; emissiveIntensity: 0.9; opacity: 0.85; transparent: true",
-    animation: "property: scale; from: 1 0.8 1; to: 1 1.25 1; dir: alternate; loop: true; dur: " + (380 + i * 90) });
-  const alto = i === 1 ? 0.5 : 0.38;
-  cil(cocina, v(x, 1.02 + alto / 2, -3.05), i === 1 ? 0.34 : 0.27, alto, ACERO);
-  cil(cocina, v(x, 1.03 + alto, -3.05), i === 1 ? 0.33 : 0.26, 0.012, "color: #ead18a; roughness: 1");
-  for (let s = 0; s < 3; s++) {
-    crear(cocina, "a-sphere", { radius: 0.09, position: v(x, 1.15 + alto, -3.05), material: "color: #ffffff; opacity: 0.35; transparent: true; shader: flat",
-      animation: "property: position; from: " + v(x + (s - 1) * 0.06, 1.1 + alto, -3.05) + "; to: " + v(x + (s - 1) * 0.12, 1.9 + alto, -3.0) + "; loop: true; dur: 2600; delay: " + s * 860,
-      "animation__o": "property: components.material.material.opacity; from: 0.4; to: 0; loop: true; dur: 2600; delay: " + s * 860 });
-  }
-  cil(cocina, v(x, 0.5, -2.6), 0.03, 0.04, "color: #c9a23a; metalness: 0.8", { rotation: "90 0 0" });
-});
-caja(cocina, "-0.2 2.3 -3.05", 2.9, 0.5, 1.0, ACERO);
-caja(cocina, "-0.2 2.75 -3.25", 0.6, 0.5, 0.5, ACERO);
-cartel(cocina, "-0.2 2.3 -2.54", "0 0 0", 1.5, 0.37, "#t-estufas");
-// Ollas colgadas
-caja(cocina, "-3.0 1.75 -3.42", 2.2, 0.05, 0.08, "src: #t-madera");
-[-3.8, -3.3, -2.8, -2.2].forEach((x, i) => cil(cocina, v(x, 1.45, -3.3), 0.12 + (i % 2) * 0.05, 0.2, ACERO, { rotation: "8 0 0" }));
-caja(cocina, "-3.0 0.45 -3.15", 2.2, 0.9, 0.65, "src: #t-madera; color: #9a6a44");
-
-// Mesa de preparación con bandejas
-caja(cocina, "0.4 0.45 0.4", 2.6, 0.9, 1.2, "color: #45484c; metalness: 0.4");
-caja(cocina, "0.4 0.915 0.4", 2.7, 0.03, 1.3, ACERO);
-const comidasCocina = [["#e2aa3c", "#f3c565"], ["#8c4828", "#a85a33"], ["#efe3bb", "#c94a3a"], ["#d9822b", "#b4621a"], ["#e2aa3c", "#f3c565"], ["#8c4828", "#a85a33"]];
-comidasCocina.forEach((c, i) => {
-  const x = -0.5 + (i % 3) * 0.9, z = i < 3 ? 0.08 : 0.72;
-  caja(cocina, v(x, 0.965, z), 0.62, 0.07, 0.42, "color: #c9ccd0; metalness: 0.7; roughness: 0.3");
-  caja(cocina, v(x, 1.0, z), 0.56, 0.01, 0.36, "color: " + c[0] + "; roughness: 1");
-  for (let k = 0; k < 6; k++) crear(cocina, "a-sphere", { radius: 0.022, scale: "1 0.4 1", position: v(x - 0.2 + (k % 3) * 0.2, 1.006, z - 0.08 + Math.floor(k / 3) * 0.16), material: "color: " + c[1] });
-});
-cartel(cocina, "0.4 2.35 0.4", "0 90 0", 1.8, 0.45, "#t-bandejas");
-
-// Despensa
-for (let n = 0; n < 4; n++) caja(cocina, v(3.45, 0.1 + n * 0.55, -3.2), 1.8, 0.04, 0.5, "src: #t-madera");
-[2.6, 4.3].forEach(x => caja(cocina, v(x, 0.9, -3.2), 0.05, 1.8, 0.5, "src: #t-madera"));
-[2.9, 3.35, 3.8].forEach(x => crear(cocina, "a-box", { position: v(x, 0.33, -3.18), width: 0.38, height: 0.42, depth: 0.32, material: "color: #d8c69a; roughness: 1" }));
-for (let i = 0; i < 8; i++) cil(cocina, v(2.8 + i * 0.2, 0.78, -3.15), 0.06, 0.18, "color: " + ["#c4532d", "#e8a33d", "#1f5c46", "#b33"][i % 4]);
-for (let i = 0; i < 6; i++) caja(cocina, v(2.85 + i * 0.27, 1.33, -3.15), 0.22, 0.38, 0.22, "color: " + ["#f6efe2", "#e8a33d", "#8c4828"][i % 3]);
-for (let i = 0; i < 5; i++) cil(cocina, v(2.9 + i * 0.32, 1.95, -3.15), 0.1, 0.2, "color: #fbfaf6");
-cartel(cocina, "3.45 2.45 -3.46", "0 0 0", 1.5, 0.37, "#t-despensa");
-
-// Despacho: puerta lateral, estante con bandejas tapadas y hieleras
-crear(cocina, "a-plane", { position: "4.47 1.1 1.9", rotation: "0 -90 0", width: 1.3, height: 2.2, material: "color: #9fd18c; shader: flat" });
-caja(cocina, "4.45 2.25 1.9", 0.08, 0.1, 1.45, "src: #t-madera");
-const alEvento = cartel(cocina, "4.4 2.55 1.9", "0 -90 0", 1.4, 0.47, "#t-al-evento", { class: "clickable" });
-alEvento.addEventListener("click", () => irA("evento"));
-for (let n = 0; n < 3; n++) caja(cocina, v(4.0, 0.4 + n * 0.5, 0.0), 0.6, 0.03, 1.1, ACERO);
-[0.45, 0.95, 1.45].forEach((y, n) => [-0.25, 0.25].forEach(z => caja(cocina, v(4.0, y + 0.03, z), 0.42, 0.06, 0.48, "color: #e4e6e9; metalness: 0.85; roughness: 0.2")));
-[[3.6, 2.95, "#1f6fb5"], [3.1, 2.95, "#f6efe2"], [3.85, 2.45, "#c4532d"]].forEach(([x, z, c]) => {
-  caja(cocina, v(x, 0.28, z), 0.48, 0.56, 0.36, "color: " + c + "; roughness: 0.6");
-  caja(cocina, v(x, 0.58, z), 0.5, 0.06, 0.38, "color: #fbfaf6");
-});
-cartel(cocina, "4.46 2.25 0", "0 -90 0", 1.4, 0.35, "#t-despacho");
-
-// ---------- Salón del evento (a 30 m, se llega por el despacho) ----------
-salon.setAttribute("position", "30 0 0");
-crear(salon, "a-plane", { rotation: "-90 0 0", width: 14, height: 12, material: "src: #t-salon; repeat: 7 6; roughness: 0.8" });
-crear(salon, "a-plane", { position: "0 4 0", rotation: "90 0 0", width: 14, height: 12, material: "color: #f8f3ea" });
-[[0, -6, 0, 14], [0, 6, 180, 14], [-7, 0, 90, 12], [7, 0, -90, 12]].forEach(([x, z, g, l]) =>
-  crear(salon, "a-plane", { position: v(x, 2, z), rotation: v(0, g, 0), width: l, height: 4, material: "color: #f4efe6; roughness: 1" }));
-for (let i = 0; i < 9; i++) crear(salon, "a-plane", { position: v(-6 + i * 1.5, 2.2, -5.97), width: 1.3, height: 3.6, material: "color: #e9dfcd; roughness: 1" });
-cartel(salon, "0 3.1 -5.95", "0 0 0", 2.6, 0.65, "#t-evento");
-// Guirnalda de luces
-for (let a = 0; a < 3; a++) for (let i = 0; i <= 14; i++) {
-  const x = -6.3 + i * 0.9, z = -4 + a * 3.2;
-  crear(salon, "a-sphere", { radius: 0.05, position: v(x, 3.55 - Math.sin(i / 14 * Math.PI) * 0.45, z), material: "color: #ffd68a; shader: flat" });
-}
-crear(salon, "a-entity", { light: "type: point; color: #ffd9a0; intensity: 0.6; distance: 14", position: "0 3.2 -1" });
-
-// Línea de buffet con 4 chafing dishes (modelo 3D) y mesero
-const lineaBuffet = crear(salon, "a-entity", { position: "0 0 -3.3" });
-const b = window.Buffet.buffet(lineaBuffet, { cantidad: 4, plato: false,
-  alAbrir: (c) => mostrarPanel("Chafing dish: " + c, "La tapa se abre para servir y se cierra para mantener el calor. Toca otra tapa para ver más alimentos.") });
-lineaBuffet.setAttribute("scale", "1.25 1.25 1.25");
-const mesero = crear(salon, "a-entity", { position: "0.9 0 -4.25" });
-cil(mesero, "0 0.5 0", 0.17, 1.0, "color: #1b1a17");
-cil(mesero, "0 1.25 0", 0.21, 0.6, "color: #fbfaf6");
-caja(mesero, "0 1.25 0.17", 0.3, 0.55, 0.05, "color: #1b1a17");
-crear(mesero, "a-sphere", { position: "0 1.72 0", radius: 0.14, material: "color: #8d5a3b" });
-// Pila de platos y plato servido de muestra
-for (let i = 0; i < 6; i++) cil(salon, v(-2.15, 0.96 + i * 0.012 + 0.0, -3.3), 0.16, 0.01, "color: #fbfaf6");
-caja(salon, "-2.15 0.475 -3.3", 0.6, 0.95, 0.6, "color: #fbfaf6");
-caja(salon, "1.4 0.38 -1.7", 0.7, 0.76, 0.7, "color: #fbfaf6");
-crear(salon, "a-entity", { "gltf-model": "#m-plato", position: "1.4 0.762 -1.7", scale: "1.6 1.6 1.6" });
-// Mesas de invitados
-[[-3.6, -0.4], [3.8, -0.6], [-3.2, 3.2], [3.4, 3.3]].forEach(([x, z]) => {
-  cil(salon, v(x, 0.38, z), 0.85, 0.76, "color: #fbfaf6; roughness: 1", { "segments-radial": 32 });
-  cil(salon, v(x, 0.9, z), 0.08, 0.28, "color: #c9e4ff; opacity: 0.6; transparent: true");
-  crear(salon, "a-sphere", { radius: 0.13, position: v(x, 1.1, z), material: "color: #e8a33d" });
-  for (let k = 0; k < 6; k++) {
-    const ang = k / 6 * Math.PI * 2, cx = x + Math.cos(ang) * 1.15, cz = z + Math.sin(ang) * 1.15;
-    caja(salon, v(cx, 0.23, cz), 0.42, 0.46, 0.42, "color: #c9a23a; metalness: 0.4");
-    caja(salon, v(x + Math.cos(ang) * 1.33, 0.7, z + Math.sin(ang) * 1.33), 0.42, 0.5, 0.05, "color: #c9a23a; metalness: 0.4",
-      { rotation: v(0, -ang * 180 / Math.PI + 90, 0) });
-    cil(salon, v(x + Math.cos(ang) * 0.6, 0.765, z + Math.sin(ang) * 0.6), 0.12, 0.01, "color: #ffffff");
-  }
-});
-
-// ---------- Navegación ----------
-let PUNTOS = [], actual = null;
-const visitados = new Set();
-const rig = document.getElementById("rig"), camara = document.getElementById("camara");
 const $ = (id) => document.getElementById(id);
+const FOTOS = { cocina: "#f-cocina", salon: "#f-salon" };
+const R = 4.5;                       // distancia de los puntos al visitante (m)
+let PUNTOS = [], actual = null, zona = "cocina";
+const visitados = new Set();
+const rig = $("rig"), camara = $("camara");
 
-function crearAros() {
-  const cont = $("aros");
-  PUNTOS.forEach(p => {
-    const aro = crear(cont, "a-entity", { position: v(p.posicion[0], 0.02, p.posicion[2]), class: "clickable aro", "data-id": p.id });
-    crear(aro, "a-ring", { rotation: "-90 0 0", "radius-inner": 0.28, "radius-outer": 0.4, material: "color: #e8a33d; shader: flat; opacity: 0.95; transparent: true" });
-    crear(aro, "a-circle", { rotation: "-90 0 0", radius: 0.28, material: "color: #c4532d; shader: flat; opacity: 0.45; transparent: true",
-      animation: "property: scale; from: 0.6 0.6 0.6; to: 1 1 1; dir: alternate; loop: true; dur: 900" });
-    aro.addEventListener("click", () => irA(p.id));
-  });
+// yaw: grados hacia la derecha desde el centro de la foto; pitch: grados hacia arriba
+function direccion(yaw, pitch, r) {
+  const y = THREE.MathUtils.degToRad(yaw), p = THREE.MathUtils.degToRad(pitch);
+  return { x: r * Math.cos(p) * Math.sin(y), y: 1.6 + r * Math.sin(p), z: -r * Math.cos(p) * Math.cos(y) };
+}
+
+function crearPunto(id, nombre, yaw, pitch, zonaPunto, alTocar) {
+  const pos = direccion(yaw, pitch, R);
+  // rotation: mira de frente al visitante (A-Frame usa el orden YXZ)
+  const el = crear($("puntos"), "a-entity", { position: v(pos.x, pos.y, pos.z), rotation: v(pitch, -yaw, 0),
+    class: "clickable punto", "data-zona": zonaPunto });
+  crear(el, "a-circle", { radius: 0.2, material: "color: #c4532d; shader: flat; opacity: 0.9; transparent: true",
+    animation: "property: scale; from: 0.8 0.8 0.8; to: 1.1 1.1 1.1; dir: alternate; loop: true; dur: 800" });
+  crear(el, "a-ring", { "radius-inner": 0.22, "radius-outer": 0.29, material: "color: #e8a33d; shader: flat" });
+  crear(el, "a-entity", { etiqueta: "texto: " + nombre, position: "0 0.5 0" });
+  el.addEventListener("click", alTocar);
+  return el;
+}
+
+function crearPuntos() {
+  PUNTOS.forEach(p => { p.el = crearPunto(p.id, p.nombre, p.yaw, p.pitch, p.zona, () => irA(p.id)); });
+  // En el despacho, la puerta lleva al salón; en el salón, un punto atrás vuelve a la cocina
+  const despacho = PUNTOS.find(p => p.id === "despacho");
+  crearPunto("ir-salon", "Ir al salón →", despacho.yaw, despacho.pitch - 16, "cocina", () => irA("evento"));
+  crearPunto("volver", "← Volver a la cocina", 180, -5, "salon", () => irA("despacho"));
+}
+
+function montarBuffet() {
+  const b = window.Buffet.buffet($("montaje"), { cantidad: 4, plato: true,
+    alAbrir: (c) => mostrarPanel("Chafing dish: " + c, "La tapa se abre para servir y se cierra para mantener el calor. Toca otra tapa para ver más alimentos.") });
+  $("montaje").setAttribute("rotation", "0 0 0");
+  return b;
 }
 
 function crearBarra() {
@@ -269,31 +157,35 @@ function mostrarPanel(titulo, texto) {
   $("panel").hidden = false;
 }
 
+function ponerZona(z) {
+  zona = z;
+  $("cielo").setAttribute("src", FOTOS[z]);
+  $("montaje").setAttribute("visible", z === "salon");
+  document.querySelectorAll(".punto").forEach(el => {
+    const ver = el.dataset.zona === z;
+    el.object3D.visible = ver;
+    el.classList.toggle("clickable", ver);
+  });
+  [$("escena"), $("mira")].forEach(el => { const rc = el.components && el.components.raycaster; if (rc) rc.refreshObjects(); });
+}
+
 function irA(id) {
   const p = PUNTOS.find(q => q.id === id);
-  if (!p || id === actual) { if (p) mostrarPanel(p.titulo, p.texto); return; }
+  if (!p) return;
+  const cambiaZona = p.zona !== zona;
   const f = $("fundido");
-  f.classList.add("activo");
+  if (cambiaZona) f.classList.add("activo");
   setTimeout(() => {
-    rig.object3D.position.set(p.posicion[0], p.posicion[1], p.posicion[2]);
-    // orienta la vista hacia el punto de interés compensando el giro actual de la cámara
-    const yawCam = camara.object3D.rotation.y;
-    rig.object3D.rotation.y = THREE.MathUtils.degToRad(p.giro) - yawCam;
+    if (cambiaZona) ponerZona(p.zona);
+    // Gira la vista para que el punto quede al frente, compensando hacia dónde mira la cámara
+    const mirar = (typeof p.mirar === "number") ? p.mirar : p.yaw;
+    rig.object3D.rotation.y = THREE.MathUtils.degToRad(-mirar) - camara.object3D.rotation.y;
     actual = id;
-    document.querySelectorAll(".aro").forEach(a => {
-      const destino = a.dataset.id;
-      const mismaZona = PUNTOS.find(q => q.id === destino).zona === p.zona;
-      const visible = destino !== id && (mismaZona || (p.id === "evento" && destino === "despacho"));
-      a.object3D.visible = visible;
-      a.classList.toggle("clickable", visible);
-    });
-    document.querySelector("[raycaster]").components.raycaster.refreshObjects();
-    $("mira").components.raycaster.refreshObjects();
     visitados.add(id);
     actualizarHud();
     mostrarPanel(p.titulo, p.texto);
     f.classList.remove("activo");
-  }, 260);
+  }, cambiaZona ? 260 : 0);
 }
 
 function actualizarHud() {
@@ -317,8 +209,9 @@ $("iniciar").onclick = async () => {
   actual = null; irA("entrada");
 };
 
+montarBuffet();
 fetch("puntos.json").then(r => r.json()).then(datos => {
-  PUNTOS = datos; crearAros(); crearBarra(); actualizarHud();
+  PUNTOS = datos; crearPuntos(); crearBarra(); ponerZona("cocina"); actualizarHud();
 }).catch(() => { $("iniciar").textContent = "No se pudieron cargar los puntos"; });
 window.irA = irA;
 }

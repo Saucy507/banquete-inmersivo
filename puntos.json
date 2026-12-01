@@ -1,93 +1,67 @@
 [
- {
-  "id": "entrada",
-  "nombre": "Entrada",
-  "zona": "cocina",
-  "posicion": [
-   0,
-   0,
-   2.7
-  ],
-  "giro": 0,
-  "titulo": "La cocina del abuelo",
-  "texto": "Esta cocina la construyó el abuelo en el patio de su casa, en David. Aquí se prepara cada banquete de principio a fin. Toca los círculos del piso o los botones de abajo para moverte."
- },
- {
-  "id": "nevera",
-  "nombre": "Nevera",
-  "zona": "cocina",
-  "posicion": [
-   -1.7,
-   0,
-   0
-  ],
-  "giro": 90,
-  "titulo": "Nevera y congelador",
-  "texto": "Pollo, cerdo para el pernil, verduras y papas se guardan en frío hasta el día de cocinar. Mantener la cadena de frío es la primera regla de higiene del servicio."
- },
- {
-  "id": "estufas",
-  "nombre": "Estufas",
-  "zona": "cocina",
-  "posicion": [
-   -0.2,
-   0,
-   -0.9
-  ],
-  "giro": 0,
-  "titulo": "Estufas de alta llama",
-  "texto": "En estas hornillas se cocinan las ollas grandes. El arroz con pollo para 200 invitados sale en varias tandas y se pasa directo a las bandejas."
- },
- {
-  "id": "bandejas",
-  "nombre": "Bandejas",
-  "zona": "cocina",
-  "posicion": [
-   2.6,
-   0,
-   0.4
-  ],
-  "giro": 90,
-  "titulo": "Mesa de bandejas",
-  "texto": "Cada alimento se sirve en su propia bandeja de aluminio: arroz con pollo, pernil, ensalada de papa y tajadas. Se tapan y se rotulan con el nombre del evento."
- },
- {
-  "id": "despensa",
-  "nombre": "Despensa",
-  "zona": "cocina",
-  "posicion": [
-   3.2,
-   0,
-   -1.2
-  ],
-  "giro": 0,
-  "titulo": "Despensa",
-  "texto": "Arroz, granos, condimentos y desechables. Todo se aparta por evento según el número de invitados que confirmó el cliente."
- },
- {
-  "id": "despacho",
-  "nombre": "Despacho",
-  "zona": "cocina",
-  "posicion": [
-   2.4,
-   0,
-   2.2
-  ],
-  "giro": -90,
-  "titulo": "Despacho hacia el evento",
-  "texto": "Las bandejas tapadas salen en hieleras térmicas por esta puerta hacia el salón. Toca el letrero «Al evento» o el botón Salón para ver el montaje."
- },
- {
-  "id": "evento",
-  "nombre": "Salón",
-  "zona": "evento",
-  "posicion": [
-   30,
-   0,
-   -0.2
-  ],
-  "giro": 0,
-  "titulo": "El montaje en el salón",
-  "texto": "En el evento, las bandejas se colocan en chafing dishes, que las mantienen calientes con baño de agua y combustible. Los meseros sirven cada alimento en el plato del invitado."
- }
+  {
+    "id": "entrada",
+    "nombre": "Entrada",
+    "zona": "cocina",
+    "yaw": 158,
+    "pitch": -4,
+    "mirar": 15,
+    "titulo": "Bienvenido a la cocina",
+    "texto": "Aquí se prepara cada banquete de principio a fin. Mira alrededor y toca los puntos naranjas, o usa los botones de abajo."
+  },
+  {
+    "id": "nevera",
+    "nombre": "Nevera",
+    "zona": "cocina",
+    "yaw": 106,
+    "pitch": -6,
+    "titulo": "Nevera y congelador",
+    "texto": "Pollo, cerdo para el pernil, verduras y papas se guardan en frío hasta el día de cocinar. Mantener la cadena de frío es la primera regla de higiene del servicio."
+  },
+  {
+    "id": "estufas",
+    "nombre": "Estufa y horno",
+    "zona": "cocina",
+    "yaw": 14,
+    "pitch": -12,
+    "titulo": "Estufa y horno",
+    "texto": "En las hornillas se cocina el arroz con pollo en ollas grandes, y en el horno se asa el pernil. Para 200 invitados se cocina en varias tandas."
+  },
+  {
+    "id": "despensa",
+    "nombre": "Despensa",
+    "zona": "cocina",
+    "yaw": 36,
+    "pitch": 22,
+    "titulo": "Gabinetes y despensa",
+    "texto": "Arroz, granos, condimentos y desechables. Todo se aparta por evento según el número de invitados que confirmó el cliente."
+  },
+  {
+    "id": "bandejas",
+    "nombre": "Mesa de bandejas",
+    "zona": "cocina",
+    "yaw": -45,
+    "pitch": -18,
+    "titulo": "Mesa de preparación",
+    "texto": "Sobre este mesón se sirve cada alimento en su propia bandeja de aluminio: arroz con pollo, pernil, ensalada de papa y tajadas. Se tapan y se rotulan con el nombre del evento."
+  },
+  {
+    "id": "despacho",
+    "nombre": "Despacho",
+    "zona": "cocina",
+    "yaw": -166,
+    "pitch": 0,
+    "titulo": "Despacho hacia el evento",
+    "texto": "Las bandejas tapadas salen en hieleras térmicas por esta puerta hacia el salón. Toca «Ir al salón» para ver el montaje."
+  },
+  {
+    "id": "evento",
+    "nombre": "Salón",
+    "zona": "salon",
+    "yaw": 0,
+    "pitch": 8,
+    "mirar": 0,
+    "titulo": "El montaje en el salón",
+    "texto": "En el evento, las bandejas se colocan en chafing dishes que las mantienen calientes con baño de agua y combustible. Toca una tapa para abrirla. Los meseros sirven cada alimento en el plato del invitado."
+  }
 ]
