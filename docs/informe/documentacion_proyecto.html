@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Documentación del proyecto · Del fogón al evento</title>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p>UNIVERSIDAD AUTÓNOMA DE CHIRIQUÍ</p>
+    <p>Escuela de Ciencias Computacionales</p>
+    <br>
+    <p>Tecnologías Inmersivas (PROG 409, código 28200) · II semestre 2026</p>
+    <p>Prof. Alexis Flores Franco</p>
+  </div>
+  <div>
+    <h1>Del fogón al evento</h1>
+    <p class="sub">Experiencia inmersiva turístico-comercial</p>
+    <p style="margin-top:10px">Documentación del proyecto final</p>
+  </div>
+  <div>
+    <p><b>Aliado:</b> Servicios de Alimentación de Chiriquí, S.A. · David, Chiriquí</p>
+    <br>
+    <p><b>Integrantes</b></p>
+    <p>Iván Nicholson</p>
+    <p>Royer Girón</p>
+    <p>Jan Camarena</p>
+  </div>
+  <div>
+    <p><b>Experiencia publicada:</b> https://saucy507.github.io/banquete-inmersivo/</p>
+    <p><b>Repositorio:</b> https://github.com/Saucy507/banquete-inmersivo</p>
+    <p style="margin-top:10px">Diciembre de 2026</p>
+  </div>
+</section>
+
+<h2>1. Descripción del proyecto</h2>
+<p><b>Del fogón al evento</b> es una experiencia inmersiva web, que se abre en el navegador del celular sin instalar nada,
+para <b>Servicios de Alimentación de Chiriquí, S.A.</b>, una empresa familiar de banquetes de David que atiende bodas,
+15 años y reuniones. La experiencia cuenta el recorrido de la comida: se prepara en la cocina, se sirve en bandejas, viaja
+en hieleras al salón, se mantiene caliente en chafing dishes y termina en el plato de cada invitado.</p>
+<p>El cliente potencial puede <b>recorrer la cocina en 360°</b>, <b>ver y manipular el buffet en 3D</b>, apuntar la cámara
+al catálogo impreso para ver el buffet en <b>realidad aumentada</b> y, al final, <b>cotizar su evento por WhatsApp</b>
+con un mensaje ya escrito que incluye su opinión de la experiencia.</p>
+
+<h3>Objetivo general</h3>
+<p>Diseñar e implementar una experiencia inmersiva turístico-comercial que integre un entorno 360°, modelos 3D, una capa de
+realidad aumentada interactiva y una navegación clara, publicada por HTTPS y funcional en celulares Android y iPhone.</p>
+<h3>Objetivos específicos</h3>
+<ul>
+  <li>Mostrar al cliente cómo se prepara y se monta un banquete, para generar confianza antes de contratar.</li>
+  <li>Integrar los cuatro requisitos mínimos del curso en una sola experiencia.</li>
+  <li>Medir la aceptación con una encuesta TAM (utilidad y facilidad de uso, de 1 a 5).</li>
+  <li>Convertir la visita en una cotización mediante WhatsApp.</li>
+</ul>
+
+<h2>2. Cumplimiento de los requisitos mínimos</h2>
+<table>
+  <tr><th style="width:20%">Requisito</th><th style="width:22%">Dónde está</th><th>Cómo se cumple</th></tr>
+  <tr><td>Entorno 360°</td><td><code>recorrido.html</code>, <code>puntos.json</code>, <code>assets/360/</code></td>
+      <td>Fotos 360° reales (equirectangulares 2:1) de una cocina y de un salón de eventos mostradas con <code>a-sky</code>. El usuario mira alrededor con el giroscopio o arrastrando y visita 7 puntos de interés.</td></tr>
+  <tr><td>Modelo 3D</td><td><code>assets/modelos/*.glb</code>, <code>buffet.js</code>, <code>visor.html</code></td>
+      <td>Chafing dish (base y tapa por separado, con la tapa que gira sobre su bisagra al tocarla) y plato servido. Se cargan con <code>gltf-model</code> y aparecen en el visor, en el salón y en la RA.</td></tr>
+  <tr><td>Capa RA interactiva</td><td><code>ra.html</code>, <code>assets/marcador/</code></td>
+      <td>MindAR reconoce la página 1 del catálogo (<code>marcador.mind</code>) y ancla el buffet, el plato y dos tarjetas informativas (servicio y cotización). Las tapas se abren al tocarlas y la tarjeta de cotización abre WhatsApp.</td></tr>
+  <tr><td>Navegación</td><td><code>index.html</code></td>
+      <td>Inicio con la ruta «del fogón al evento», acceso a las tres experiencias y a la cotización. Cada página tiene el botón «← Inicio» siempre visible.</td></tr>
+</table>
+
+<h2>3. Tecnologías utilizadas</h2>
+<table>
+  <tr><th style="width:25%">Tecnología</th><th>Uso en el proyecto</th></tr>
+  <tr><td>HTML5, CSS y JavaScript</td><td>Estructura, diseño adaptable al celular y lógica de las páginas.</td></tr>
+  <tr><td>A-Frame 1.5.0</td><td>Framework de realidad virtual web basado en three.js. Escenas con etiquetas HTML (<code>a-scene</code>, <code>a-sky</code>, <code>a-entity</code>) y arquitectura entidad-componente.</td></tr>
+  <tr><td>MindAR 1.2.5</td><td>Seguimiento de imagen para la realidad aumentada en el navegador (<code>mindar-image</code>, <code>mindar-image-target</code>).</td></tr>
+  <tr><td>glTF binario (.glb)</td><td>Formato de los modelos 3D: geometría y materiales en un solo archivo ligero.</td></tr>
+  <tr><td>Git y GitHub</td><td>Control de versiones: ramas, commits descriptivos e historial de cambios.</td></tr>
+  <tr><td>GitHub Pages</td><td>Publicación gratuita por HTTPS, necesaria para usar la cámara y el giroscopio del celular.</td></tr>
+  <tr><td>WhatsApp (wa.me)</td><td>Enlace de cotización con el mensaje y la encuesta ya escritos.</td></tr>
+</table>
+
+<h2>4. Estructura del proyecto</h2>
+<table>
+  <tr><th style="width:30%">Archivo o carpeta</th><th>Contenido</th></tr>
+  <tr><td><code>index.html</code></td><td>Página de inicio: presentación, ruta en 5 pasos, tres experiencias, encuesta TAM y botón de cotización.</td></tr>
+  <tr><td><code>recorrido.html</code> + <code>puntos.json</code></td><td>Recorrido 360°. Los puntos (nombre, zona, ángulos <code>yaw</code>/<code>pitch</code>, título y texto) están en el JSON, separados del código.</td></tr>
+  <tr><td><code>visor.html</code></td><td>Buffet 3D sin cámara: girar arrastrando, abrir tapas, ver el plato servido.</td></tr>
+  <tr><td><code>ra.html</code></td><td>Catálogo vivo en realidad aumentada, con manejo de errores de cámara.</td></tr>
+  <tr><td><code>buffet.js</code></td><td>Funciones compartidas que arman la línea de buffet (mesa, chafing dishes, comida y plato) en las tres escenas.</td></tr>
+  <tr><td><code>config.js</code></td><td>Nombre del negocio y número de WhatsApp: se cambian sin tocar el resto del código.</td></tr>
+  <tr><td><code>estilos.css</code></td><td>Estilos compartidos: verde Chiriquí, crema, azafrán y terracota.</td></tr>
+  <tr><td><code>assets/360/</code></td><td><code>cocina.jpg</code> y <code>salon.jpg</code>, 4096 × 2048 px (0,7 MB y 1,7 MB).</td></tr>
+  <tr><td><code>assets/modelos/</code></td><td><code>chafing-base.glb</code>, <code>chafing-tapa.glb</code> y <code>plato.glb</code> (190 KB en total).</td></tr>
+  <tr><td><code>assets/marcador/</code></td><td>Página del catálogo (<code>marcador.png</code>), versión para imprimir (PDF) y marcador compilado (<code>marcador.mind</code>).</td></tr>
+  <tr><td><code>docs/</code></td><td>Tablero de pendientes, hoja de pruebas, issues, capturas y esta documentación.</td></tr>
+</table>
+
+<h2 class="salto">5. Funcionamiento de cada parte</h2>
+<h3>5.1 Inicio y navegación</h3>
+<p>La página de inicio presenta al negocio y dibuja la ruta de la comida en cinco pasos (fogón, bandejas, traslado,
+chafing dishes y plato). Desde ahí se entra a las tres experiencias, que pueden verse en cualquier orden. Al final, la
+encuesta TAM pide dos notas de 1 a 5 (utilidad y facilidad) que viajan en el mensaje de WhatsApp; no se guardan en
+ningún servidor.</p>
+
+<h3>5.2 Recorrido 360° por la cocina</h3>
+<p>Al pulsar «Iniciar recorrido» (en iPhone se pide además el permiso de movimiento) aparece la foto 360° de la cocina.
+Sobre ella hay siete puntos naranjas: <b>Entrada, Nevera, Estufa y horno, Despensa, Mesa de bandejas, Despacho y Salón</b>.
+Cada punto se coloca a partir de dos ángulos de la foto: <code>yaw</code> (grados hacia la derecha) y <code>pitch</code>
+(grados hacia arriba), que se convierten en una posición 3D a 4,5 m del visitante:</p>
+<p style="text-align:center"><code>x = r·cos(pitch)·sin(yaw) · y = 1,6 + r·sin(pitch) · z = −r·cos(pitch)·cos(yaw)</code></p>
+<p>Al tocar un punto, o al mantener la mirada sobre él 1,5 s con el cursor de mirada, la vista gira hacia él y se abre
+su panel de información. El contador muestra el avance («n de 7»). Desde el despacho, «Ir al salón» cambia a la foto
+del salón con un fundido suave, para no marear, y ahí aparece el buffet 3D montado, con tapas que se abren.</p>
+<div class="fila">
+  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Cocina 360° con los puntos Estufa y Despensa.</div></div>
+  <div class="fig"><img src="../capturas/04-cocina-nevera.jpg"><div class="cap">Figura 2. Panel de información del punto Nevera.</div></div>
+  <div class="fig"><img src="../capturas/05-salon-buffet.jpg"><div class="cap">Figura 3. Salón con el buffet 3D; recorrido 7 de 7.</div></div>
+</div>
+
+<h3>5.3 Visor 3D «Arma tu buffet»</h3>
+<p>Muestra una línea de tres chafing dishes (arroz con pollo, pernil y ensalada de papa) y el plato servido. El usuario
+gira el buffet arrastrando, abre cada tapa tocándola (animación de 700 ms sobre la bisagra trasera) y con «Ver plato
+servido» la cámara se acerca al plato. Funciona sin cámara, por lo que sirve también como alternativa a la RA.</p>
+
+<h3>5.4 Catálogo vivo (realidad aumentada)</h3>
+<p>La página explica primero qué va a pasar y solo después pide la cámara. Al detectar la página 1 del catálogo,
+MindAR ancla el buffet de pie sobre ella, el plato y dos elementos informativos: la tarjeta del servicio y la de
+cotización, que al tocarla abre WhatsApp. Si se niega el permiso, la página no está en HTTPS o la cámara no responde
+en 20 s, se muestra un aviso con «Reintentar», «Ver en 3D sin cámara» y «Volver al inicio», nunca una carga infinita.</p>
+<div class="fila">
+  <div class="fig"><img src="../capturas/01-inicio.jpg"><div class="cap">Figura 4. Página de inicio.</div></div>
+  <div class="fig"><img src="../capturas/06-visor-3d.jpg"><div class="cap">Figura 5. Visor 3D con las tapas abiertas.</div></div>
+  <div class="fig"><img src="../capturas/07-ra-intro.jpg"><div class="cap">Figura 6. Explicación antes de activar la cámara en la RA.</div></div>
+</div>
+
+<h2 class="salto">6. Pruebas realizadas</h2>
+<p>Se probó en Chrome con emulación de celular (375 × 812, vertical) y luego en la versión publicada en GitHub Pages.
+Lo que necesita un celular real (cámara apuntando al marcador, giroscopio y datos móviles) queda marcado para la
+prueba en dispositivo.</p>
+<table>
+  <tr><th>N.°</th><th>Tipo</th><th>Qué se prueba</th><th>Resultado</th><th>Observación</th></tr>
+  <tr><td>1</td><td>Funcional</td><td>La URL abre el inicio con instrucciones</td><td>Sí</td><td>Sin errores en consola.</td></tr>
+  <tr><td>2</td><td>Funcional</td><td>La foto 360° se ve en todas direcciones</td><td>Sí</td><td>Cocina y salón cargan; cambio de foto con fundido.</td></tr>
+  <tr><td>3</td><td>Funcional</td><td>Los 7 puntos responden y el contador llega a 7 de 7</td><td>Sí</td><td>Toque, mirada de 1,5 s y botones de la barra.</td></tr>
+  <tr><td>4</td><td>Funcional</td><td>Modelos 3D completos y tapas que se abren</td><td>Sí</td><td>Visor, salón y RA.</td></tr>
+  <tr><td>5</td><td>Funcional</td><td>La capa RA aparece sobre el marcador</td><td>Pendiente en dispositivo</td><td>Sin cámara se muestra el aviso correcto.</td></tr>
+  <tr><td>6</td><td>Funcional</td><td>Cada página vuelve al inicio</td><td>Sí</td><td>«← Inicio» por encima de todas las capas.</td></tr>
+  <tr><td>7</td><td>Rendimiento</td><td>Carga con datos móviles</td><td>Pendiente en dispositivo</td><td>Recorrido ≈ 4 MB (A-Frame + 2 fotos); RA ≈ 4,4 MB.</td></tr>
+  <tr><td>8</td><td>Usabilidad</td><td>Un usuario nuevo entiende qué hacer</td><td>Sí</td><td>Instrucciones en el inicio, el recorrido y la RA.</td></tr>
+  <tr><td>9</td><td>Usabilidad</td><td>Textos legibles en vertical</td><td>Sí, tras corregir</td><td>Ver H4.</td></tr>
+  <tr><td>10</td><td>Compatibilidad</td><td>Android (Chrome) e iPhone (Safari)</td><td>Pendiente</td><td>El modo VR con visor no se usa (iOS no lo admite).</td></tr>
+</table>
+
+<h3>Hallazgos y correcciones</h3>
+<table>
+  <tr><th>Id</th><th>Gravedad</th><th>Hallazgo</th><th>Corrección</th></tr>
+  <tr><td>H1</td><td>Crítico</td><td>En la RA, si se negaba la cámara la página quedaba cargando para siempre.</td><td>Aviso con instrucciones, «Reintentar», «Ver en 3D» y «Volver»; espera máxima de 20 s.</td></tr>
+  <tr><td>H4</td><td>Mayor</td><td>En el visor 3D, con el celular en vertical, el buffet salía cortado y el plato no se veía.</td><td>La cámara se aleja según el ancho de la pantalla (función <code>encuadrar</code>).</td></tr>
+  <tr><td>H7</td><td>Mayor</td><td>La cocina era un modelo 3D dibujado; se pidió que fuera una cocina real.</td><td>Recorrido rehecho con fotos 360° reales y puntos colocados sobre la foto.</td></tr>
+  <tr><td>H6</td><td>Menor</td><td>Falta el número de WhatsApp del negocio en <code>config.js</code>.</td><td>Pendiente: con el campo vacío, WhatsApp deja elegir el contacto.</td></tr>
+</table>
+<div class="fila">
+  <div class="fig"><img src="../capturas/08-visor-antes.jpg"><div class="cap">Figura 7. H4 antes: buffet cortado en vertical.</div></div>
+  <div class="fig"><img src="../capturas/06-visor-3d.jpg"><div class="cap">Figura 8. H4 después: buffet y plato completos.</div></div>
+</div>
+
+<h2 class="salto">7. Publicación</h2>
+<ol>
+  <li>Se creó el repositorio público <code>Saucy507/banquete-inmersivo</code> en GitHub.</li>
+  <li>El proyecto se subió con Git (<code>git push</code>) desde la rama <code>main</code>.</li>
+  <li>En <b>Settings › Pages</b> se eligió «Deploy from a branch», <code>main</code>, <code>/ (root)</code>.</li>
+  <li>GitHub Pages publicó el sitio por HTTPS en <b>https://saucy507.github.io/banquete-inmersivo/</b>.</li>
+</ol>
+<p>El HTTPS es obligatorio: sin él, el navegador no permite usar la cámara (RA) ni el giroscopio (recorrido 360°).</p>
+<p>Para probar la RA hay que imprimir <code>assets/marcador/marcador-imprimir.pdf</code> o abrir
+<code>assets/marcador/marcador.png</code> en otra pantalla.</p>
+
+<h2>8. Cómo actualizar el contenido</h2>
+<ul>
+  <li><b>Textos y puntos del recorrido:</b> editar <code>puntos.json</code>; no hace falta tocar el JavaScript.</li>
+  <li><b>Fotos 360°:</b> reemplazar <code>assets/360/cocina.jpg</code> o <code>salon.jpg</code> por fotos equirectangulares 2:1 y ajustar los ángulos de cada punto.</li>
+  <li><b>Comidas del buffet:</b> lista <code>COMIDAS</code> en <code>buffet.js</code>.</li>
+  <li><b>WhatsApp:</b> campo <code>whatsapp</code> en <code>config.js</code> (por ejemplo, <code>50766667777</code>).</li>
+  <li><b>Marcador:</b> cambiar <code>marcador.png</code> y volver a compilar <code>marcador.mind</code> con el compilador de MindAR.</li>
+</ul>
+
+<h2>9. Pendientes para la versión final</h2>
+<ul>
+  <li>Probar en Android e iPhone reales con datos móviles: cámara sobre el marcador, giroscopio y tiempos de carga.</li>
+  <li>Escribir el número de WhatsApp del negocio.</li>
+  <li>Imprimir el catálogo con la página del marcador y probar con la luz del salón.</li>
+  <li>Si el negocio lo permite, reemplazar las fotos de muestra por fotos 360° de su propio local.</li>
+</ul>
+
+<h2>10. Conclusiones</h2>
+<p>El proyecto integra en una sola experiencia web los cuatro requisitos del curso: un entorno 360° con fotos reales y
+siete puntos de interés, modelos 3D interactivos, una capa de realidad aumentada sobre el catálogo impreso y una
+navegación que permite ir y volver en cualquier orden. Al publicarse en GitHub Pages, cualquier cliente la abre con un
+enlace, sin instalar nada.</p>
+<p>Separar los datos (<code>puntos.json</code>, <code>config.js</code>, <code>buffet.js</code>) del código permitió cambiar
+la cocina 3D por fotos reales sin rehacer la navegación, y reutilizar el mismo buffet en tres escenas distintas. Las
+pruebas en formato celular mostraron que los problemas más importantes aparecen en situaciones reales (cámara negada,
+pantalla vertical), por lo que corregirlos fue tan importante como programar las funciones.</p>
+<p>Para el negocio, la experiencia es una herramienta de venta: muestra el proceso, genera confianza y termina en una
+cotización por WhatsApp con la opinión del cliente incluida.</p>
+
+<h2>11. Créditos</h2>
+<ul>
+  <li>A-Frame 1.5.0 y MindAR 1.2.5 (licencia MIT), cargados desde jsDelivr.</li>
+  <li>Fotos 360° de muestra: «Blinds» (cocina) y «Warm Restaurant» (salón), de Poly Haven, licencia CC0. No corresponden al local del negocio.</li>
+  <li>Modelos 3D, marcador, texturas y diseño hechos para este proyecto.</li>
+</ul>
+
+</body>
+</html>
