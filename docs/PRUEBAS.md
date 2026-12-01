@@ -1,0 +1,31 @@
+# Hoja de pruebas
+
+## A. Pruebas internas (equipo)
+
+Chrome de escritorio y emulación de celular (390 × 844, vertical), servidor local. Lo que necesita celular real (cámara, giroscopio, datos móviles) queda como pendiente en dispositivo.
+
+| N.° | Tipo | Qué se prueba | Resultado | Gravedad | Observación |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Funcional | La URL abre el inicio con instrucciones | Sí | — | Ruta «del fogón al evento» y tres experiencias. |
+| 2 | Funcional | Se ve la cocina en todas direcciones | Sí | — | Escena 3D completa; se mira con giroscopio o arrastrando. |
+| 3 | Funcional | Desplazamiento entre puntos | Sí | — | 7 puntos con círculos, mirada 1,5 s y botones; fundido al moverse. |
+| 4 | Funcional | Modelo 3D completo, con materiales y a escala | Sí | — | Tapas se abren al tocarlas; plato servido visible. |
+| 5 | Funcional | Al apuntar al marcador aparece la capa RA | Pendiente en dispositivo | — | Sin cámara se muestra el aviso con Reintentar, Ver en 3D y Volver. |
+| 6 | Funcional | Cada botón responde y se vuelve al inicio | Sí | — | «← Inicio» queda encima de toda capa. |
+| 7 | Rendimiento | Carga con datos móviles | Pendiente en dispositivo | — | Recorrido ≈ 1,9 MB; RA ≈ 4,4 MB (marcador 0,95 MB). |
+| 8 | Rendimiento | Sin tirones al girar | Sí (escritorio) | — | Falta confirmar con giroscopio. |
+| 9 | Usabilidad | Un usuario nuevo entiende qué hacer | Sí | — | Instrucciones en inicio, intro del recorrido y RA. |
+| 10 | Usabilidad | Textos legibles, sin mareo | Sí | — | Panel HTML ajustado al ancho; teletransporte con fundido. |
+| 11 | Compatibilidad | Igual en segundo celular o navegador | Pendiente | — | Probar Android (Chrome) e iPhone (Safari). |
+
+## B. Resultado TAM de la prueba cruzada
+
+| Usuario | Utilidad (1-5) | Facilidad (1-5) | Dónde dudó | Qué le gustó |
+| --- | --- | --- | --- | --- |
+| 1 | | | | |
+| 2 | | | | |
+| 3 | | | | |
+
+## C. Hoja de pruebas cruzadas recibida
+
+Adjuntar aquí la hoja que entregue el equipo probador.
