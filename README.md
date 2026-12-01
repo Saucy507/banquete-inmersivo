@@ -6,7 +6,8 @@ Proyecto final de **Tecnologías Inmersivas (PROG 409, código 28200)** · Unive
 
 **Lugar y aliado:** Servicios de Alimentación de Chiriquí, S.A. (David, Chiriquí), empresa familiar de banquetes para bodas, 15 años y reuniones. La comida se prepara en bandejas en la cocina que construyó el abuelo, se traslada al evento, se coloca en chafing dishes y se sirve en el plato de cada invitado.
 
-**URL publicada:** `https://<usuario>.github.io/<repositorio>/` (anotar aquí después de activar GitHub Pages).
+**URL publicada:** https://saucy507.github.io/banquete-inmersivo/  
+**Repositorio:** https://github.com/Saucy507/banquete-inmersivo
 
 ## Qué incluye
 
