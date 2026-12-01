@@ -63,6 +63,25 @@ $("ver-plato").onclick = () => {
 };
 $("general").onclick = () => $("camara").emit("general");
 
+// Encuadre según la pantalla: el fov de A-Frame es vertical, así que en un celular
+// en vertical se ve muy poco de ancho y el buffet quedaba cortado (sin el plato).
+// Se aleja la cámara en la misma dirección hasta que quepa todo el ancho del buffet.
+function encuadrar() {
+  const cam = $("camara");
+  const fov = 55, distancia = Math.hypot(0.95, 2.4);          // vista general por defecto
+  const aspecto = window.innerWidth / window.innerHeight;
+  const anchoVisible = 2 * distancia * Math.tan(THREE.MathUtils.degToRad(fov / 2)) * aspecto;
+  const k = Math.min(2.6, Math.max(1, (b.ancho + 0.5) / anchoVisible));
+  const pos = "0 " + (0.8 + 0.95 * k).toFixed(3) + " " + (2.4 * k).toFixed(3);
+  cam.setAttribute("animation__gen", "to", pos);
+  if (!enPlato) cam.setAttribute("position", pos);
+}
+let enPlato = false;
+$("ver-plato").addEventListener("click", () => { enPlato = true; });
+$("general").addEventListener("click", () => { enPlato = false; });
+window.addEventListener("resize", encuadrar);
+encuadrar();
+
 // Girar el buffet arrastrando con el dedo o el mouse
 let x0 = null, inicio = 0;
 const lienzo = () => document.querySelector("a-scene canvas");
