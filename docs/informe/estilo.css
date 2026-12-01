@@ -1,0 +1,30 @@
+@page { size: Letter; margin: 2.1cm 2.2cm 2cm; }
+body { font-family: "Segoe UI", "DejaVu Sans", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #222; }
+h1, h2 { color: #14352b; }
+h2 { font-size: 15pt; margin: 22px 0 8px; break-after: avoid; border-bottom: 2px solid #e8a33d; padding-bottom: 3px; }
+h3 { font-size: 11.5pt; margin: 14px 0 6px; color: #c4532d; break-after: avoid; }
+p { text-align: justify; margin: 0 0 8px; }
+ul, ol { margin: 0 0 8px; padding-left: 22px; }
+li { margin-bottom: 3px; }
+code { font-family: Consolas, monospace; font-size: 9.3pt; background: #f1ece2; padding: 0 3px; border-radius: 3px; }
+table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.2pt; }
+th, td { border: 1px solid #b9b19e; padding: 4px 6px; vertical-align: top; text-align: left; }
+th { background: #e9f0ec; color: #14352b; }
+tr { break-inside: avoid; }
+.portada { height: 23.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; break-after: page; }
+.portada h1 { font-size: 27pt; line-height: 1.15; margin: 0; }
+.portada p { text-align: center; margin: 4px 0; }
+.portada .sub { color: #c4532d; font-weight: 600; font-size: 13pt; margin-top: 12px; }
+.fig { text-align: center; margin: 8px 0 12px; break-inside: avoid; }
+.fig img { height: 8.6cm; border: 1px solid #999; border-radius: 6px; }
+.fig img.ancha { height: auto; width: 100%; }
+.cap { font-size: 8.5pt; color: #666; margin-top: 3px; text-align: center; }
+.fila { display: flex; gap: 12px; justify-content: center; }
+.fila .fig { width: 5.4cm; flex: 0 0 auto; }
+.nota { background: #fbf3e4; border-left: 4px solid #e8a33d; padding: 6px 10px; font-size: 9.6pt; margin: 8px 0; break-inside: avoid; }
+.salto { break-before: page; }
+.persona { border: 1px solid #c9d8cf; border-radius: 8px; padding: 10px 14px; margin: 10px 0 14px; }
+.persona h3 { margin-top: 0; }
+.dice { background: #f4f8f5; border-left: 4px solid #1f5c46; padding: 7px 11px; margin: 6px 0; font-style: italic; break-inside: avoid; }
+.muestra { font-size: 9.4pt; color: #444; }
+.etiqueta { display: inline-block; background: #14352b; color: #f6efe2; border-radius: 10px; padding: 1px 8px; font-size: 8.5pt; font-weight: 600; }
