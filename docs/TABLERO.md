@@ -3,23 +3,28 @@
 Proyecto: Del fogón al evento · Servicios de Alimentación de Chiriquí, S.A.
 Equipo: Iván Nicholson, Royer Girón, Jan Camarena
 
+Los pendientes abiertos están como issues en GitHub: https://github.com/Saucy507/banquete-inmersivo/issues
+
 ## Debe (Must)
-- [x] Entorno 360° navegable: cocina con 6 puntos y salón del evento.
-- [x] Desplazamiento por la cocina: círculos en el piso, mirada de 1,5 s y barra de puntos.
+- [x] Entorno 360°: fotos 360° reales de una cocina y de un salón, con 7 puntos de interés.
+- [x] Puntos del recorrido por toque, mirada de 1,5 s o barra de botones; contador «n de 7».
 - [x] Modelo 3D completo y a escala: chafing dish (base y tapa) y plato servido en .glb.
 - [x] Capa RA anclada al marcador con el modelo y dos elementos informativos.
 - [x] Navegación: inicio, recorrido, visor 3D, RA y «← Inicio» en cada parte.
 - [x] Manejo de errores de cámara en la RA (sin carga infinita).
-- [ ] Publicación por HTTPS en GitHub Pages y URL en el README.
+- [x] Publicación por HTTPS en GitHub Pages y URL en el README.
+- [ ] Prueba en dos celulares, Android e iPhone (issue #1).
+- [ ] Hoja de pruebas cruzadas con otro equipo (issue #2).
+- [ ] Commit o pull request de cada integrante (issue #3).
 
 ## Debería (Should)
-- [ ] Número real de WhatsApp en `config.js`.
-- [ ] Foto o video 360° real de la cocina del abuelo (cámara Insta360 X3).
-- [ ] Catálogo impreso con la página del marcador.
-- [ ] Prueba en Android e iPhone reales con datos móviles.
+- [ ] Número real de WhatsApp en `config.js` (issue #4).
+- [ ] Catálogo impreso con la página del marcador (issue #5).
+- [ ] Fotos 360° del local real del negocio (issue #6).
 
 ## Podría (Could)
-- [ ] Audio de bienvenida con la voz del abuelo en la entrada.
+- [ ] Quitar el aviso `useLegacyLights` de la consola (issue #7).
+- [ ] Audio de bienvenida en la entrada de la cocina.
 - [ ] Fotogrametría del plato real con Polycam para reemplazar `plato.glb`.
 - [ ] Más platos en el catálogo (páginas 2 y 3 como marcadores).
 

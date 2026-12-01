@@ -7,8 +7,8 @@ Chrome de escritorio y emulación de celular (390 × 844, vertical), servidor lo
 | N.° | Tipo | Qué se prueba | Resultado | Gravedad | Observación |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Funcional | La URL abre el inicio con instrucciones | Sí | — | Ruta «del fogón al evento» y tres experiencias. |
-| 2 | Funcional | Se ve la cocina en todas direcciones | Sí | — | Escena 3D completa; se mira con giroscopio o arrastrando. |
-| 3 | Funcional | Desplazamiento entre puntos | Sí | — | 7 puntos con círculos, mirada 1,5 s y botones; fundido al moverse. |
+| 2 | Funcional | Se ve la cocina en todas direcciones | Sí | — | Fotos 360° reales de cocina y salón; se mira con giroscopio o arrastrando. |
+| 3 | Funcional | Los puntos del recorrido responden | Sí | — | 7 puntos sobre la foto: toque, mirada 1,5 s y botones; fundido al pasar al salón. |
 | 4 | Funcional | Modelo 3D completo, con materiales y a escala | Sí | — | Tapas se abren al tocarlas; plato servido visible. |
 | 5 | Funcional | Al apuntar al marcador aparece la capa RA | Pendiente en dispositivo | — | Sin cámara se muestra el aviso con Reintentar, Ver en 3D y Volver. |
 | 6 | Funcional | Cada botón responde y se vuelve al inicio | Sí | — | «← Inicio» queda encima de toda capa. |
@@ -37,3 +37,4 @@ Adjuntar aquí la hoja que entregue el equipo probador.
 | H4 | Mayor | `visor.html` en celular vertical: el buffet salía cortado por los lados y el plato servido no se veía (la cámara estaba encuadrada para pantalla horizontal). | Corregido: la cámara se aleja según el ancho de la pantalla (función `encuadrar`). |
 | H5 | Menor | Recorrido, punto «Bandejas» en vertical: el letrero «Mesa de bandejas» queda cortado a los lados. | Pendiente (se lee girando el celular). |
 | H6 | Menor | `config.js` sin número de WhatsApp: el botón abre WhatsApp para elegir contacto. | Pendiente: poner el número del negocio. |
+| H7 | Mayor | El recorrido mostraba una cocina modelada en 3D; se pidió que fuera una cocina de la vida real. | Corregido: fotos 360° reales (Poly Haven, CC0) con los puntos colocados sobre la foto. |
