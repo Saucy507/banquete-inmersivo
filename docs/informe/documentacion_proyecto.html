@@ -158,7 +158,8 @@ prueba en dispositivo.</p>
   <tr><td>H1</td><td>Crítico</td><td>En la RA, si se negaba la cámara la página quedaba cargando para siempre.</td><td>Aviso con instrucciones, «Reintentar», «Ver en 3D» y «Volver»; espera máxima de 20 s.</td></tr>
   <tr><td>H4</td><td>Mayor</td><td>En el visor 3D, con el celular en vertical, el buffet salía cortado y el plato no se veía.</td><td>La cámara se aleja según el ancho de la pantalla (función <code>encuadrar</code>).</td></tr>
   <tr><td>H7</td><td>Mayor</td><td>La cocina era un modelo 3D dibujado; se pidió que fuera una cocina real.</td><td>Recorrido rehecho con fotos 360° reales y puntos colocados sobre la foto.</td></tr>
-  <tr><td>H6</td><td>Menor</td><td>Falta el número de WhatsApp del negocio en <code>config.js</code>.</td><td>Pendiente: con el campo vacío, WhatsApp deja elegir el contacto.</td></tr>
+  <tr><td>H6</td><td>Menor</td><td>Faltaba el número de WhatsApp del negocio en <code>config.js</code>: la cotización y la encuesta no tenían destinatario.</td><td>Número configurado (+507 6259-6196); pull request #11.</td></tr>
+  <tr><td>—</td><td>Menor</td><td>Texturas de la cocina 3D antigua sin uso.</td><td>Eliminadas; pull request #8.</td></tr>
 </table>
 <div class="fila">
   <div class="fig"><img src="../capturas/08-visor-antes.jpg"><div class="cap">Figura 7. H4 antes: buffet cortado en vertical.</div></div>
@@ -171,7 +172,10 @@ prueba en dispositivo.</p>
   <li>El proyecto se subió con Git (<code>git push</code>) desde la rama <code>main</code>.</li>
   <li>En <b>Settings › Pages</b> se eligió «Deploy from a branch», <code>main</code>, <code>/ (root)</code>.</li>
   <li>GitHub Pages publicó el sitio por HTTPS en <b>https://saucy507.github.io/banquete-inmersivo/</b>.</li>
+  <li>Los cambios posteriores se hicieron en ramas propias (<code>chore/…</code>, <code>docs/…</code>, <code>fix/…</code>) unidas a <code>main</code> con los pull requests #8 a #12, y los pendientes se registraron como issues en GitHub.</li>
 </ol>
+<p><b>Cuenta compartida.</b> Royer Girón y Jan Camarena no tienen cuenta de GitHub, por lo que el equipo trabajó desde la
+cuenta de Iván Nicholson (<code>Saucy507</code>) en una misma computadora.</p>
 <p>El HTTPS es obligatorio: sin él, el navegador no permite usar la cámara (RA) ni el giroscopio (recorrido 360°).</p>
 <p>Para probar la RA hay que imprimir <code>assets/marcador/marcador-imprimir.pdf</code> o abrir
 <code>assets/marcador/marcador.png</code> en otra pantalla.</p>
@@ -188,7 +192,7 @@ prueba en dispositivo.</p>
 <h2>9. Pendientes para la versión final</h2>
 <ul>
   <li>Probar en Android e iPhone reales con datos móviles: cámara sobre el marcador, giroscopio y tiempos de carga.</li>
-  <li>Escribir el número de WhatsApp del negocio.</li>
+  <li>Completar la hoja de pruebas cruzadas con otro equipo.</li>
   <li>Imprimir el catálogo con la página del marcador y probar con la luz del salón.</li>
   <li>Si el negocio lo permite, reemplazar las fotos de muestra por fotos 360° de su propio local.</li>
 </ul>
