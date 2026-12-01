@@ -29,3 +29,11 @@ Chrome de escritorio y emulación de celular (390 × 844, vertical), servidor lo
 ## C. Hoja de pruebas cruzadas recibida
 
 Adjuntar aquí la hoja que entregue el equipo probador.
+
+## D. Hallazgos de la revisión antes de publicar
+
+| Id | Gravedad | Hallazgo | Estado |
+| --- | --- | --- | --- |
+| H4 | Mayor | `visor.html` en celular vertical: el buffet salía cortado por los lados y el plato servido no se veía (la cámara estaba encuadrada para pantalla horizontal). | Corregido: la cámara se aleja según el ancho de la pantalla (función `encuadrar`). |
+| H5 | Menor | Recorrido, punto «Bandejas» en vertical: el letrero «Mesa de bandejas» queda cortado a los lados. | Pendiente (se lee girando el celular). |
+| H6 | Menor | `config.js` sin número de WhatsApp: el botón abre WhatsApp para elegir contacto. | Pendiente: poner el número del negocio. |
