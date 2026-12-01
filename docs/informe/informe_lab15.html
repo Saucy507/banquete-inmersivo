@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Informe Laboratorio 15 · Del fogón al evento</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+.hueco { height: 8.6cm; width: 4.6cm; margin: 0 auto; border: 2px dashed #c4532d; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; color: #c4532d; font-size: 9pt; padding: 8px; }
+.hueco-ancho { height: 5cm; border: 2px dashed #c4532d; border-radius: 6px; display: flex; align-items: center; justify-content: center; text-align: center; color: #c4532d; font-size: 9.5pt; padding: 10px; margin: 8px 0; }
+.gh img { width: 100%; height: auto; border: 1px solid #999; border-radius: 6px; }
+td.vacio { height: 18px; }
+</style>
+</head>
+<body>
+
+<section class="portada">
+  <div>
+    <p>UNIVERSIDAD AUTÓNOMA DE CHIRIQUÍ</p>
+    <p>Escuela de Ciencias Computacionales</p>
+    <br>
+    <p>Tecnologías Inmersivas (PROG 409, código 28200) · II semestre 2026</p>
+    <p>Prof. Alexis Flores Franco</p>
+  </div>
+  <div>
+    <h1>Laboratorio semana 15</h1>
+    <p class="sub">Desarrollo, integración y pruebas<br>del proyecto inmersivo</p>
+    <p style="margin-top:10px">Eje temático N.° 4 · Desarrollo de Aplicaciones Inmersivas · contenido 4.3</p>
+  </div>
+  <div>
+    <p><b>Proyecto:</b> Del fogón al evento</p>
+    <p><b>Lugar elegido:</b> Servicios de Alimentación de Chiriquí, S.A. · David, Chiriquí</p>
+    <br>
+    <p><b>Integrantes</b></p>
+    <p>Iván Nicholson</p>
+    <p>Royer Girón</p>
+    <p>Jan Camarena</p>
+  </div>
+  <div>
+    <p>Fecha del laboratorio: miércoles 25 de noviembre de 2026</p>
+  </div>
+</section>
+
+<h2>1. Objetivo del laboratorio</h2>
+<p>Integrar en una sola experiencia el entorno 360°, el modelo 3D, la capa de realidad aumentada y la navegación del
+proyecto final; publicarla por HTTPS y verificar su funcionamiento con pruebas funcionales, de rendimiento, de usabilidad
+y de compatibilidad, corrigiendo los fallos encontrados y coordinando el trabajo con ramas, commits, pull requests y un
+tablero de pendientes.</p>
+
+<h2>2. Marco teórico breve</h2>
+<p><b>Integración de assets.</b> Una experiencia inmersiva web reúne recursos de distinto tipo: imágenes 360°
+equirectangulares (proporción 2:1) que A-Frame proyecta sobre una esfera con <code>a-sky</code>; modelos 3D en formato
+<code>.glb</code> (glTF binario, con geometría y materiales en un solo archivo) cargados con <code>gltf-model</code>; y un
+marcador compilado <code>.mind</code> que MindAR usa para reconocer una imagen y anclar contenido con
+<code>mindar-image-target</code>. Integrar es unir estas piezas en escenas coherentes, con navegación de ida y vuelta, y
+controlar su peso para que carguen en un celular. El trabajo se coordina con Git: cada cambio va en su propia rama y se une
+a <code>main</code> mediante un <i>pull request</i>, que deja constancia de qué se cambió y por qué.</p>
+<p><b>Tipos de prueba.</b> Las <i>funcionales</i> verifican que cada parte hace lo que debe; las de <i>rendimiento</i>,
+el tiempo de carga y la fluidez al girar; las de <i>usabilidad</i>, que un usuario nuevo entienda qué hacer, lea los
+textos y no se maree; y las de <i>compatibilidad</i>, que funcione igual en otros dispositivos y navegadores. Los hallazgos
+se clasifican como críticos (impiden usar la experiencia), mayores (afectan una parte) o menores (detalles).</p>
+
+<h2>3. Procedimiento realizado</h2>
+<h3>Bloque 1 · Arranque</h3>
+<p>Se clasificaron los pendientes con MoSCoW en <code>docs/TABLERO.md</code> y se crearon como issues en GitHub (#1 a #7).
+Se confirmó que la versión integrada funcionaba antes de empezar los cambios.</p>
+<h3>Bloque 2 · Integración y publicación</h3>
+<table>
+  <tr><th style="width:24%">Parte</th><th style="width:22%">Responsable</th><th>Qué se integró</th></tr>
+  <tr><td>Navegación e inicio</td><td>Iván Nicholson</td><td><code>index.html</code>: instrucciones, acceso a las tres experiencias, encuesta TAM y botón de WhatsApp; «← Inicio» en cada página.</td></tr>
+  <tr><td>Entorno 360°</td><td>Iván Nicholson</td><td><code>recorrido.html</code> y <code>puntos.json</code>: fotos 360° de cocina y salón, 7 puntos, panel, contador y fundido.</td></tr>
+  <tr><td>Modelo 3D</td><td>Royer Girón</td><td><code>assets/modelos/*.glb</code>, <code>buffet.js</code> y <code>visor.html</code>: chafing dish con tapa animada y plato servido.</td></tr>
+  <tr><td>Capa RA</td><td>Royer Girón</td><td><code>ra.html</code> y <code>assets/marcador/</code>: buffet, plato y dos tarjetas informativas sobre el marcador.</td></tr>
+  <tr><td>Pruebas, publicación y documentación</td><td>Jan Camarena</td><td>Hoja de pruebas, GitHub Pages y documentación en <code>docs/</code>.</td></tr>
+</table>
+<p>El sitio se publicó desde <code>main</code> en GitHub Pages (Settings › Pages › Deploy from a branch › main / root) y la
+URL se anotó en el README.</p>
+
+<h3>Ramas, commits y pull requests</h3>
+<table>
+  <tr><th style="width:34%">Rama / commit</th><th>Cambio</th><th style="width:14%">Integración</th></tr>
+  <tr><td><code>main</code> · versión integrada</td><td>Primer commit con inicio, recorrido, visor, RA y marcador.</td><td>Commit</td></tr>
+  <tr><td><code>main</code> · <code>fix(visor)</code></td><td>H4: encuadre del buffet en celulares en vertical.</td><td>Commit</td></tr>
+  <tr><td><code>main</code> · <code>feat(recorrido)</code></td><td>H7: cocina 3D reemplazada por fotos 360° reales.</td><td>Commit</td></tr>
+  <tr><td><code>chore/quitar-texturas-sin-uso</code></td><td>Se quitan 14 texturas de la cocina 3D que ya no se usan.</td><td>Pull request #8</td></tr>
+  <tr><td><code>docs/tablero-y-pruebas</code></td><td>Tablero, hoja de pruebas e issues actualizados.</td><td>Pull request #9</td></tr>
+  <tr><td><code>docs/informe-lab15</code></td><td>Este informe.</td><td>Pull request #10</td></tr>
+</table>
+
+<h2 class="salto">4. Capturas de pantalla</h2>
+<div class="fila">
+  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Entorno 360° de la cocina en el celular, con los puntos Estufa y Despensa.</div></div>
+  <div class="fig"><img src="../capturas/06-visor-3d.jpg"><div class="cap">Figura 2. Modelo 3D: chafing dishes con las tapas abiertas y plato servido.</div></div>
+  <div class="fig"><div class="hueco">Insertar aquí la captura del celular con la capa RA activa sobre el marcador</div><div class="cap">Figura 3. Capa RA activa (buffet, plato y 2 tarjetas).</div></div>
+</div>
+<div class="fig gh"><img src="../capturas/10-pull-requests.jpg"><div class="cap">Figura 4. Historial de pull requests en GitHub.</div></div>
+<div class="fig gh"><img src="../capturas/11-github-pages.jpg"><div class="cap">Figura 5. GitHub Pages: sitio publicado desde la rama main.</div></div>
+
+<h2 class="salto">5. Resultados obtenidos</h2>
+<h3>5.1 Prueba interna del equipo</h3>
+<p>Chrome con emulación de celular (375 × 812, vertical) y versión publicada. Lo que requiere un celular real queda pendiente en dispositivo.</p>
+<table>
+  <tr><th>N.°</th><th>Tipo</th><th>Qué se prueba</th><th>Resultado</th><th>Gravedad</th><th>Observación</th></tr>
+  <tr><td>1</td><td>Funcional</td><td>La URL abre el inicio con instrucciones</td><td>Sí</td><td>—</td><td>Sin errores en consola.</td></tr>
+  <tr><td>2</td><td>Funcional</td><td>El entorno 360° se mira en todas direcciones</td><td>Sí</td><td>—</td><td>Fotos de cocina y salón.</td></tr>
+  <tr><td>3</td><td>Funcional</td><td>Modelo 3D completo, con texturas y a escala</td><td>Sí</td><td>—</td><td>Tras corregir H4.</td></tr>
+  <tr><td>4</td><td>Funcional</td><td>La capa RA aparece sobre el marcador</td><td>Pendiente</td><td>—</td><td>Sin cámara muestra el aviso correcto.</td></tr>
+  <tr><td>5</td><td>Funcional</td><td>Cada botón responde y se vuelve al inicio</td><td>Sí</td><td>—</td><td>7 de 7 puntos.</td></tr>
+  <tr><td>6</td><td>Rendimiento</td><td>Carga con datos móviles</td><td>Pendiente</td><td>—</td><td>Recorrido ≈ 4 MB; RA ≈ 4,4 MB.</td></tr>
+  <tr><td>7</td><td>Rendimiento</td><td>Sin tirones al girar</td><td>Sí (escritorio)</td><td>—</td><td>Falta giroscopio.</td></tr>
+  <tr><td>8</td><td>Usabilidad</td><td>Un usuario nuevo entiende qué hacer</td><td>Sí</td><td>—</td><td>Instrucciones en cada parte.</td></tr>
+  <tr><td>9</td><td>Usabilidad</td><td>Textos legibles, sin mareo</td><td>Sí</td><td>—</td><td>Fundido al cambiar de lugar.</td></tr>
+  <tr><td>10</td><td>Compatibilidad</td><td>Igual en el segundo celular</td><td>Pendiente</td><td>—</td><td>Issue #1.</td></tr>
+</table>
+
+<h3>5.2 Hoja de pruebas cruzadas recibida</h3>
+<p>Equipo probador: ______________________ · Celulares: ______________________</p>
+<table>
+  <tr><th>N.°</th><th>Tipo</th><th>Qué se prueba</th><th>Resultado</th><th>Gravedad</th><th>Observación</th></tr>
+  <tr><td>1</td><td>Funcional</td><td>La URL abre y muestra el inicio con instrucciones</td><td class="vacio"></td><td></td><td></td></tr>
+  <tr><td>2</td><td>Funcional</td><td>El entorno 360° se reproduce y se mira en todas direcciones</td><td></td><td></td><td></td></tr>
+  <tr><td>3</td><td>Funcional</td><td>El modelo 3D aparece completo, con texturas y a escala</td><td></td><td></td><td></td></tr>
+  <tr><td>4</td><td>Funcional</td><td>Al apuntar al marcador aparece la capa RA</td><td></td><td></td><td></td></tr>
+  <tr><td>5</td><td>Funcional</td><td>Cada hotspot o botón responde y se vuelve al inicio</td><td></td><td></td><td></td></tr>
+  <tr><td>6</td><td>Rendimiento</td><td>Carga en tiempo aceptable con datos móviles</td><td></td><td></td><td></td></tr>
+  <tr><td>7</td><td>Rendimiento</td><td>No hay tirones al girar el celular</td><td></td><td></td><td></td></tr>
+  <tr><td>8</td><td>Usabilidad</td><td>Un usuario nuevo entiende qué hacer</td><td></td><td></td><td></td></tr>
+  <tr><td>9</td><td>Usabilidad</td><td>Los textos se leen bien y no hay mareo</td><td></td><td></td><td></td></tr>
+  <tr><td>10</td><td>Compatibilidad</td><td>Funciona igual en el segundo celular</td><td></td><td></td><td></td></tr>
+</table>
+<p><b>Lo que más nos gustó:</b> ________________________________________________</p>
+<p><b>Lo primero que deberían corregir:</b> _________________________________________</p>
+
+<h3>5.3 Hallazgos corregidos</h3>
+<table>
+  <tr><th>Id</th><th>Gravedad</th><th>Hallazgo</th><th>Corrección</th><th>Dónde</th></tr>
+  <tr><td>H1</td><td>Crítico</td><td>La RA quedaba cargando para siempre si se negaba la cámara.</td><td>Aviso con «Reintentar», «Ver en 3D» y «Volver»; espera máxima de 20 s.</td><td>Versión integrada</td></tr>
+  <tr><td>H4</td><td>Mayor</td><td>Visor 3D cortado en celulares en vertical; el plato no se veía.</td><td>La cámara se aleja según el ancho de la pantalla.</td><td>Commit <code>fix(visor)</code></td></tr>
+  <tr><td>H7</td><td>Mayor</td><td>La cocina era un modelo 3D; se pidió una cocina real.</td><td>Fotos 360° reales con puntos sobre la foto.</td><td>Commit <code>feat(recorrido)</code></td></tr>
+  <tr><td>—</td><td>Menor</td><td>Texturas sin uso aumentaban el peso del repositorio.</td><td>Se eliminaron.</td><td>PR #8</td></tr>
+</table>
+<p>Los hallazgos pendientes quedaron como issues para el taller del jueves: #1 a #7.</p>
+
+<h2>6. Conclusiones</h2>
+<p>La experiencia cumple los cuatro requisitos mínimos del proyecto en una sola aplicación web: un entorno 360° con fotos
+reales y siete puntos de interés, modelos 3D completos e interactivos, una capa de realidad aumentada con dos elementos
+informativos sobre el marcador del catálogo, y una navegación que permite recorrer cada parte y volver al inicio. Está
+publicada por HTTPS en GitHub Pages.</p>
+<p>Las pruebas en formato celular mostraron que los fallos importantes aparecen en condiciones reales de uso (cámara
+negada, pantalla vertical). Se corrigieron y quedaron documentados en commits y pull requests.</p>
+<p><b>Pendientes para la entrega final:</b> probar en dos celulares reales (Android e iPhone) con datos móviles, completar
+la prueba cruzada con otro equipo, que cada integrante tenga su propio commit o pull request, escribir el número de WhatsApp
+del negocio e imprimir el catálogo con el marcador.</p>
+
+<p style="margin-top:16px"><b>URL publicada:</b> https://saucy507.github.io/banquete-inmersivo/<br>
+<b>Repositorio:</b> https://github.com/Saucy507/banquete-inmersivo</p>
+
+</body>
+</html>
