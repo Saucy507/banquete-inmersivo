@@ -98,7 +98,8 @@ body{position:fixed;inset:0}
   </a-assets>
   <a-entity light="type: ambient; intensity: 0.8"></a-entity>
   <a-entity light="type: directional; intensity: 0.8" position="0 2 2"></a-entity>
-  <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 100"></a-camera>
+  <!-- MindAR mide la escena en píxeles del marcador: la página queda a miles de unidades de la cámara, así que el rayo del toque debe llegar lejos -->
+  <a-camera position="0 0 0" look-controls="enabled: false" cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 100000"></a-camera>
   <a-entity id="objetivo" mindar-image-target="targetIndex: 0">
     <!-- Elemento informativo 1: tarjeta del servicio, de pie detrás del buffet -->
     <a-plane src="#t-info-servicio" position="0 0.52 0.32" width="0.9" height="0.45" material="shader: flat"></a-plane>
@@ -113,10 +114,10 @@ body{position:fixed;inset:0}
 {
 const $ = (id) => document.getElementById(id);
 const escena = $("escena");
-let temporizador = null, listo = false;
+let temporizador = null, listo = false, tocoTapa = false;
 
 const b = window.Buffet.buffet($("anclaje"), { cantidad: 3, mesa: false, plato: true,
-  alAbrir: (c) => { $("panel-titulo").textContent = c; $("panel-texto").textContent = "Así llega a tu evento: caliente en el chafing dish y servido en el plato de cada invitado."; $("panel").hidden = false; } });
+  alAbrir: (c) => { tocoTapa = true; $("hint").hidden = true; $("panel-titulo").textContent = c; $("panel-texto").textContent = "Así llega a tu evento: caliente en el chafing dish y servido en el plato de cada invitado."; $("panel").hidden = false; } });
 if (b.plato) b.plato.setAttribute("position", "0 0.002 0.5");
 
 $("cotizar").href = window.enlaceWhatsApp("Vi el catálogo vivo en realidad aumentada.");
@@ -195,8 +196,17 @@ escena.addEventListener("arReady", () => {
 // Al volver a la pestaña (por ejemplo, después de ir a Ajustes), iOS pausa el video: lo reanudamos.
 document.addEventListener("visibilitychange", () => { if (!document.hidden && listo) asegurarVideo(); });
 escena.addEventListener("arError", () => mostrarError());
-$("objetivo").addEventListener("targetFound", () => { $("marco").hidden = true; $("hint").hidden = true; });
-$("objetivo").addEventListener("targetLost", () => { $("marco").hidden = false; $("hint").hidden = false; });
+// Con la página encuadrada, el aviso invita a tocar las tapas hasta que el usuario abra la primera.
+$("objetivo").addEventListener("targetFound", () => {
+  $("marco").hidden = true;
+  $("hint").textContent = "Toca una tapa para ver la comida";
+  $("hint").hidden = tocoTapa;
+});
+$("objetivo").addEventListener("targetLost", () => {
+  $("marco").hidden = false;
+  $("hint").textContent = "Apunta a la página del catálogo";
+  $("hint").hidden = false;
+});
 
 $("activar").onclick = iniciar;
 $("reintentar").onclick = () => { try { sistema().stop(); } catch (e) {} iniciar(); };
