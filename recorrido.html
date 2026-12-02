@@ -42,11 +42,11 @@ AFRAME.registerComponent("etiqueta", {
 <div class="capa" id="intro">
   <div class="tarjeta">
     <h2>Del fogón al evento</h2>
-    <p>Recorre en 360° una cocina real donde se preparan los banquetes y luego mira cómo se monta el buffet en el salón.</p>
+    <p>Recorre en 360° una cocina industrial real, como las que preparan banquetes, y luego mira cómo se monta el buffet en el salón.</p>
     <ol>
       <li><b>Mira alrededor:</b> mueve el celular o arrastra con el dedo.</li>
       <li><b>Explora:</b> toca un punto naranja, mantén la mirada sobre él 1,5 s, o usa los botones de abajo.</li>
-      <li>Visita los 7 puntos: entrada, nevera, estufa, despensa, bandejas, despacho y salón.</li>
+      <li>Visita los 7 puntos: entrada, refrigeración, estufa y horno, despensa, emplatado, despacho y salón.</li>
     </ol>
     <div class="acciones">
       <button class="boton-principal" id="iniciar">Iniciar recorrido</button>
@@ -68,7 +68,7 @@ AFRAME.registerComponent("etiqueta", {
   device-orientation-permission-ui="enabled: false" loading-screen="dotsColor: #e8a33d; backgroundColor: #14352b"
   cursor="rayOrigin: mouse; fuse: false" raycaster="objects: .clickable; far: 40">
   <a-assets timeout="20000">
-    <!-- Fotos 360° reales (Poly Haven, CC0): cocina «Blinds» y salón «Warm Restaurant» -->
+    <!-- Fotos 360° reales: cocina industrial de Lauri Veerde (CC BY-SA 4.0, Wikimedia Commons) y salón «Warm Restaurant» (Poly Haven, CC0) -->
     <img id="f-cocina" src="assets/360/cocina.jpg" crossorigin="anonymous">
     <img id="f-salon" src="assets/360/salon.jpg" crossorigin="anonymous">
     <a-asset-item id="m-chafing-base" src="assets/modelos/chafing-base.glb"></a-asset-item>

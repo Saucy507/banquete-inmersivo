@@ -49,4 +49,4 @@ docs/entrega-final         → README, tablero, pruebas e issues
 
 ## Créditos técnicos
 
-A-Frame 1.5.0 (MIT) y MindAR 1.2.5 (MIT), cargados desde jsDelivr. Fotos 360° de muestra de [Poly Haven](https://polyhaven.com) con licencia CC0: «Blinds» (cocina) y «Warm Restaurant» (salón); no son el local del negocio. Modelos 3D, texturas y marcador hechos para este proyecto.
+A-Frame 1.5.0 (MIT) y MindAR 1.2.5 (MIT), cargados desde jsDelivr. Fotos 360° de muestra, que no son el local del negocio: la cocina es la del restaurante escuela de Kehtna Kutsehariduskeskus (Estonia), foto de [Lauri Veerde](https://commons.wikimedia.org/wiki/File:Kehtna_Kutsehariduskeskus_005-kokad_pano.jpg) con licencia [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), reducida a 3840 × 1920 px (`assets/360/cocina.jpg` se comparte con la misma licencia); el salón es «Warm Restaurant» de [Poly Haven](https://polyhaven.com) (CC0). Modelos 3D, texturas y marcador hechos para este proyecto.

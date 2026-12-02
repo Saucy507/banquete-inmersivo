@@ -59,7 +59,7 @@ realidad aumentada interactiva y una navegación clara, publicada por HTTPS y fu
 <table>
   <tr><th style="width:20%">Requisito</th><th style="width:22%">Dónde está</th><th>Cómo se cumple</th></tr>
   <tr><td>Entorno 360°</td><td><code>recorrido.html</code>, <code>puntos.json</code>, <code>assets/360/</code></td>
-      <td>Fotos 360° reales (equirectangulares 2:1) de una cocina y de un salón de eventos mostradas con <code>a-sky</code>. El usuario mira alrededor con el giroscopio o arrastrando y visita 7 puntos de interés.</td></tr>
+      <td>Fotos 360° reales (equirectangulares 2:1) de una cocina industrial y de un salón de eventos mostradas con <code>a-sky</code>. El usuario mira alrededor con el giroscopio o arrastrando y visita 7 puntos de interés.</td></tr>
   <tr><td>Modelo 3D</td><td><code>assets/modelos/*.glb</code>, <code>buffet.js</code>, <code>visor.html</code></td>
       <td>Chafing dish (base y tapa por separado, con la tapa que gira sobre su bisagra al tocarla) y plato servido. Se cargan con <code>gltf-model</code> y aparecen en el visor, en el salón y en la RA.</td></tr>
   <tr><td>Capa RA interactiva</td><td><code>ra.html</code>, <code>assets/marcador/</code></td>
@@ -105,7 +105,7 @@ ningún servidor.</p>
 
 <h3>5.2 Recorrido 360° por la cocina</h3>
 <p>Al pulsar «Iniciar recorrido» (en iPhone se pide además el permiso de movimiento) aparece la foto 360° de la cocina.
-Sobre ella hay siete puntos naranjas: <b>Entrada, Nevera, Estufa y horno, Despensa, Mesa de bandejas, Despacho y Salón</b>.
+Sobre ella hay siete puntos naranjas: <b>Entrada, Refrigeración, Estufa y horno, Despensa, Emplatado, Despacho y Salón</b>.
 Cada punto se coloca a partir de dos ángulos de la foto: <code>yaw</code> (grados hacia la derecha) y <code>pitch</code>
 (grados hacia arriba), que se convierten en una posición 3D a 4,5 m del visitante:</p>
 <p style="text-align:center"><code>x = r·cos(pitch)·sin(yaw) · y = 1,6 + r·sin(pitch) · z = −r·cos(pitch)·cos(yaw)</code></p>
@@ -113,8 +113,8 @@ Cada punto se coloca a partir de dos ángulos de la foto: <code>yaw</code> (grad
 su panel de información. El contador muestra el avance («n de 7»). Desde el despacho, «Ir al salón» cambia a la foto
 del salón con un fundido suave, para no marear, y ahí aparece el buffet 3D montado, con tapas que se abren.</p>
 <div class="fila">
-  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Cocina 360° con los puntos Estufa y Despensa.</div></div>
-  <div class="fig"><img src="../capturas/04-cocina-nevera.jpg"><div class="cap">Figura 2. Panel de información del punto Nevera.</div></div>
+  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Cocina industrial 360° con el punto Estufa y horno.</div></div>
+  <div class="fig"><img src="../capturas/04-cocina-despensa.jpg"><div class="cap">Figura 2. Panel de información del punto Despensa.</div></div>
   <div class="fig"><img src="../capturas/05-salon-buffet.jpg"><div class="cap">Figura 3. Salón con el buffet 3D; recorrido 7 de 7.</div></div>
 </div>
 
@@ -158,6 +158,7 @@ prueba en dispositivo.</p>
   <tr><td>H1</td><td>Crítico</td><td>En la RA, si se negaba la cámara la página quedaba cargando para siempre.</td><td>Aviso con instrucciones, «Reintentar», «Ver en 3D» y «Volver»; espera máxima de 20 s.</td></tr>
   <tr><td>H4</td><td>Mayor</td><td>En el visor 3D, con el celular en vertical, el buffet salía cortado y el plato no se veía.</td><td>La cámara se aleja según el ancho de la pantalla (función <code>encuadrar</code>).</td></tr>
   <tr><td>H7</td><td>Mayor</td><td>La cocina era un modelo 3D dibujado; se pidió que fuera una cocina real.</td><td>Recorrido rehecho con fotos 360° reales y puntos colocados sobre la foto.</td></tr>
+  <tr><td>H8</td><td>Mayor</td><td>La foto de la cocina era de una casa; se pidió una cocina donde se preparen banquetes.</td><td>Foto 360° de una cocina industrial (acero inoxidable, campanas, mesas refrigeradas) con los puntos reubicados.</td></tr>
   <tr><td>H6</td><td>Menor</td><td>Faltaba el número de WhatsApp del negocio en <code>config.js</code>: la cotización y la encuesta no tenían destinatario.</td><td>Número configurado (+507 6259-6196); pull request #11.</td></tr>
   <tr><td>—</td><td>Menor</td><td>Texturas de la cocina 3D antigua sin uso.</td><td>Eliminadas; pull request #8.</td></tr>
 </table>
@@ -212,7 +213,9 @@ cotización por WhatsApp con la opinión del cliente incluida.</p>
 <h2>11. Créditos</h2>
 <ul>
   <li>A-Frame 1.5.0 y MindAR 1.2.5 (licencia MIT), cargados desde jsDelivr.</li>
-  <li>Fotos 360° de muestra: «Blinds» (cocina) y «Warm Restaurant» (salón), de Poly Haven, licencia CC0. No corresponden al local del negocio.</li>
+  <li>Cocina 360°: restaurante escuela de Kehtna Kutsehariduskeskus (Estonia), foto de Lauri Veerde en Wikimedia Commons, licencia CC BY-SA 4.0 (reducida a 3840 × 1920 px; la versión reducida se comparte con la misma licencia).</li>
+  <li>Salón 360°: «Warm Restaurant», de Poly Haven, licencia CC0.</li>
+  <li>Las fotos son de muestra y no corresponden al local del negocio.</li>
   <li>Modelos 3D, marcador, texturas y diseño hechos para este proyecto.</li>
 </ul>
 

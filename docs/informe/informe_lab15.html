@@ -35,6 +35,7 @@ td.vacio { height: 18px; }
     <p>Iván Nicholson</p>
     <p>Royer Girón</p>
     <p>Jan Camarena</p>
+    <p>Ismael Mariano</p>
   </div>
   <div>
     <p>Fecha del laboratorio: miércoles 25 de noviembre de 2026</p>
@@ -68,7 +69,7 @@ Se confirmó que la versión integrada funcionaba antes de empezar los cambios.<
 <table>
   <tr><th style="width:24%">Parte</th><th style="width:22%">Responsable</th><th>Qué se integró</th></tr>
   <tr><td>Navegación e inicio</td><td>Iván Nicholson</td><td><code>index.html</code>: instrucciones, acceso a las tres experiencias, encuesta TAM y botón de WhatsApp; «← Inicio» en cada página.</td></tr>
-  <tr><td>Entorno 360°</td><td>Iván Nicholson</td><td><code>recorrido.html</code> y <code>puntos.json</code>: fotos 360° de cocina y salón, 7 puntos, panel, contador y fundido.</td></tr>
+  <tr><td>Entorno 360°</td><td>Iván Nicholson</td><td><code>recorrido.html</code> y <code>puntos.json</code>: fotos 360° de una cocina industrial y un salón, 7 puntos, panel, contador y fundido.</td></tr>
   <tr><td>Modelo 3D</td><td>Royer Girón</td><td><code>assets/modelos/*.glb</code>, <code>buffet.js</code> y <code>visor.html</code>: chafing dish con tapa animada y plato servido.</td></tr>
   <tr><td>Capa RA</td><td>Royer Girón</td><td><code>ra.html</code> y <code>assets/marcador/</code>: buffet, plato y dos tarjetas informativas sobre el marcador.</td></tr>
   <tr><td>Pruebas, publicación y documentación</td><td>Jan Camarena</td><td>Hoja de pruebas, GitHub Pages y documentación en <code>docs/</code>.</td></tr>
@@ -87,6 +88,8 @@ URL se anotó en el README.</p>
   <tr><td><code>docs/informe-lab15</code></td><td>Este informe.</td><td>Pull request #10</td></tr>
   <tr><td><code>fix/numero-whatsapp</code></td><td>Número de WhatsApp del negocio para cotizaciones y encuesta (cierra el issue #4).</td><td>Pull request #11</td></tr>
   <tr><td><code>docs/nota-cuenta-compartida</code></td><td>Nota sobre la cuenta de GitHub compartida.</td><td>Pull request #12</td></tr>
+  <tr><td><code>docs/documentacion-al-dia</code></td><td>Documentación al día.</td><td>Pull request #13</td></tr>
+  <tr><td><code>feat/cocina-industrial</code></td><td>H8: foto 360° de una cocina industrial.</td><td>Pull request #14</td></tr>
 </table>
 <div class="nota"><b>Nota sobre la cuenta de GitHub.</b> Royer Girón y Jan Camarena no tienen cuenta de GitHub. Por eso el
 equipo trabajó desde la cuenta de Iván Nicholson (<code>Saucy507</code>) y en una misma computadora, y los commits y pull
@@ -95,11 +98,11 @@ uno, sus commits se registrarán con su propio nombre de autor en Git, que no re
 
 <h2 class="salto">4. Capturas de pantalla</h2>
 <div class="fila">
-  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Entorno 360° de la cocina en el celular, con los puntos Estufa y Despensa.</div></div>
+  <div class="fig"><img src="../capturas/03-cocina-360.jpg"><div class="cap">Figura 1. Entorno 360° de la cocina industrial en el celular, con el punto Estufa y horno.</div></div>
   <div class="fig"><img src="../capturas/06-visor-3d.jpg"><div class="cap">Figura 2. Modelo 3D: chafing dishes con las tapas abiertas y plato servido.</div></div>
   <div class="fig"><div class="hueco">Insertar aquí la captura del celular con la capa RA activa sobre el marcador</div><div class="cap">Figura 3. Capa RA activa (buffet, plato y 2 tarjetas).</div></div>
 </div>
-<div class="fig gh"><img src="../capturas/10-pull-requests.jpg"><div class="cap">Figura 4. Historial de pull requests en GitHub.</div></div>
+<div class="fig gh"><img src="../capturas/10-pull-requests.jpg"><div class="cap">Figura 4. Historial de pull requests en GitHub (#8 a #14).</div></div>
 <div class="fig gh"><img src="../capturas/11-github-pages.jpg"><div class="cap">Figura 5. GitHub Pages: sitio publicado desde la rama main.</div></div>
 
 <h2 class="salto">5. Resultados obtenidos</h2>
@@ -143,6 +146,7 @@ uno, sus commits se registrarán con su propio nombre de autor en Git, que no re
   <tr><td>H1</td><td>Crítico</td><td>La RA quedaba cargando para siempre si se negaba la cámara.</td><td>Aviso con «Reintentar», «Ver en 3D» y «Volver»; espera máxima de 20 s.</td><td>Versión integrada</td></tr>
   <tr><td>H4</td><td>Mayor</td><td>Visor 3D cortado en celulares en vertical; el plato no se veía.</td><td>La cámara se aleja según el ancho de la pantalla.</td><td>Commit <code>fix(visor)</code></td></tr>
   <tr><td>H7</td><td>Mayor</td><td>La cocina era un modelo 3D; se pidió una cocina real.</td><td>Fotos 360° reales con puntos sobre la foto.</td><td>Commit <code>feat(recorrido)</code></td></tr>
+  <tr><td>H8</td><td>Mayor</td><td>La foto era de la cocina de una casa; se pidió una cocina de banquetes.</td><td>Foto 360° de cocina industrial con los puntos reubicados.</td><td>PR #14</td></tr>
   <tr><td>—</td><td>Menor</td><td>Texturas sin uso aumentaban el peso del repositorio.</td><td>Se eliminaron.</td><td>PR #8</td></tr>
 </table>
 <p>Los pendientes quedaron como issues para el taller del jueves: #1, #2, #3, #5, #6 y #7 (el #4 ya se cerró).</p>
