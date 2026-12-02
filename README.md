@@ -2,7 +2,7 @@
 
 Proyecto final de **Tecnologías Inmersivas (PROG 409, código 28200)** · Universidad Autónoma de Chiriquí · II semestre 2026 · Prof. Alexis Flores Franco.
 
-**Integrantes:** Iván Nicholson, Royer Girón y Jan Camarena.
+**Integrantes:** Iván Nicholson, Royer Girón, Jan Camarena e Ismael Mariano.
 
 **Lugar y aliado:** Servicios de Alimentación de Chiriquí, S.A. (David, Chiriquí), empresa familiar de banquetes para bodas, 15 años y reuniones. La comida se prepara en bandejas en la cocina que construyó el abuelo, se traslada al evento, se coloca en chafing dishes y se sirve en el plato de cada invitado.
 

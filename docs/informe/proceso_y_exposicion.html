@@ -23,7 +23,8 @@
     <p><b>Integrantes y partes de la exposición</b></p>
     <p>Iván Nicholson · Presentación, aliado y recorrido 360°</p>
     <p>Royer Girón · Modelos 3D, visor y realidad aumentada</p>
-    <p>Jan Camarena · Cotización, pruebas, publicación y conclusiones</p>
+    <p>Ismael Mariano · Cotización, encuesta y publicación</p>
+    <p>Jan Camarena · Pruebas y conclusiones</p>
   </div>
   <div>
     <p><b>Experiencia:</b> https://saucy507.github.io/banquete-inmersivo/</p>
@@ -93,28 +94,29 @@ como una cocina de la vida real, así que se cambió por <b>fotos 360° reales</
 <ol>
   <li>Se buscaron fotos equirectangulares con licencia libre. Primero se usó la cocina de una casa, pero se pidió una cocina donde se preparen banquetes, así que se cambió por la cocina industrial del restaurante escuela de Kehtna (Estonia), foto de Lauri Veerde en Wikimedia Commons (licencia CC BY-SA 4.0). El salón es «Warm Restaurant», de Poly Haven (CC0). Son fotos de muestra, no del local del negocio.</li>
   <li>Se redujeron a unos 4000 × 2000 px para que carguen en el celular.</li>
-  <li>Se ubicó cada punto sobre la foto (nevera, estufa, gabinetes, mesón y puertas) con sus ángulos <code>yaw</code> y <code>pitch</code> en <code>puntos.json</code>.</li>
+  <li>Se ubicó cada punto sobre la foto (mesas refrigeradas, estufa y horno, estantes con ollas, mesa de emplatado y puerta) con sus ángulos <code>yaw</code> y <code>pitch</code> en <code>puntos.json</code>.</li>
   <li>Se mantuvieron el contador, la barra, el cursor de mirada y el fundido; en el salón se montó el buffet 3D sobre la foto.</li>
 </ol>
 <div class="fig"><img class="ancha" src="../capturas/09-foto360-cocina.jpg"><div class="cap">Figura 1. Foto 360° equirectangular de la cocina industrial (2:1). A-Frame la envuelve en una esfera alrededor del visitante.</div></div>
 
 <h2 class="salto">Parte 2 · Guion de la exposición</h2>
-<p><b>Duración sugerida:</b> 12 a 15 minutos, más preguntas. Cada integrante habla unos 4 minutos y muestra en vivo su
+<p><b>Duración sugerida:</b> unos 14 minutos, más preguntas. Cada integrante habla de 3 a 4 minutos y muestra en vivo su
 parte en el celular, proyectado o compartido. Los textos en cursiva son una guía de lo que se puede decir; no hace
 falta leerlos palabra por palabra.</p>
 <table>
   <tr><th>Orden</th><th>Integrante</th><th>Tema</th><th>Tiempo</th></tr>
-  <tr><td>1</td><td>Iván Nicholson</td><td>Presentación, aliado, problema, inicio y recorrido 360°</td><td>4–5 min</td></tr>
-  <tr><td>2</td><td>Royer Girón</td><td>Modelos 3D, visor del buffet y realidad aumentada</td><td>4–5 min</td></tr>
-  <tr><td>3</td><td>Jan Camarena</td><td>Cotización y encuesta TAM, pruebas, publicación y conclusiones</td><td>4 min</td></tr>
+  <tr><td>1</td><td>Iván Nicholson</td><td>Presentación, aliado, problema, inicio y recorrido 360°</td><td>4 min</td></tr>
+  <tr><td>2</td><td>Royer Girón</td><td>Modelos 3D, visor del buffet y realidad aumentada</td><td>4 min</td></tr>
+  <tr><td>3</td><td>Ismael Mariano</td><td>Cotización por WhatsApp, encuesta TAM y publicación en GitHub</td><td>3 min</td></tr>
+  <tr><td>4</td><td>Jan Camarena</td><td>Pruebas, hallazgos corregidos y conclusiones</td><td>3 min</td></tr>
 </table>
 
 <div class="persona">
   <h3>1. Iván Nicholson · Presentación y recorrido 360°</h3>
-  <p class="muestra"><span class="etiqueta">Mostrar</span> la página de inicio → «Entrar a la cocina» → «Iniciar recorrido» → mover el celular → tocar Nevera y Estufa → Despacho → «Ir al salón».</p>
+  <p class="muestra"><span class="etiqueta">Mostrar</span> la página de inicio → «Entrar a la cocina» → «Iniciar recorrido» → mover el celular → tocar Refrigeración y Estufa y horno → Despacho → «Ir al salón».</p>
 
   <p><b>a) Apertura (30 s)</b></p>
-  <div class="dice">Buenos días, profesor y compañeros. Somos Iván Nicholson, Royer Girón y Jan Camarena, y les presentamos «Del fogón al evento», una experiencia inmersiva para Servicios de Alimentación de Chiriquí, una empresa familiar de banquetes de David.</div>
+  <div class="dice">Buenos días, profesor y compañeros. Somos Iván Nicholson, Royer Girón, Ismael Mariano y Jan Camarena, y les presentamos «Del fogón al evento», una experiencia inmersiva para Servicios de Alimentación de Chiriquí, una empresa familiar de banquetes de David.</div>
 
   <p><b>b) El problema y la idea (1 min)</b></p>
   <div class="dice">Cuando alguien contrata un banquete para una boda o unos 15 años, paga por comida que nunca ve preparar. Nuestra idea fue mostrarle al cliente el camino completo de la comida: se cocina en el fogón, se sirve en bandejas, viaja en hieleras, se mantiene caliente en chafing dishes y llega al plato del invitado. Todo desde el celular, sin instalar nada, y al final puede cotizar por WhatsApp.</div>
@@ -150,7 +152,7 @@ falta leerlos palabra por palabra.</p>
 
   <p><b>c) Realidad aumentada (1 min 30 s)</b></p>
   <div class="dice">La realidad aumentada la hicimos con MindAR. Primero la página explica qué va a pasar y después pide la cámara. Cuando reconoce la página 1 del catálogo impreso, que es nuestro marcador, aparece encima el buffet en 3D con el plato y dos tarjetas: una que explica el servicio y otra para cotizar, que al tocarla abre WhatsApp.</div>
-  <div class="dice">También pensamos en qué pasa si algo falla: si el usuario no da permiso a la cámara o no carga, no se queda cargando para siempre; le explicamos qué hacer y le damos la opción de reintentar o ver el buffet en 3D sin cámara. Ahora Jan les explica la cotización y las pruebas.</div>
+  <div class="dice">También pensamos en qué pasa si algo falla: si el usuario no da permiso a la cámara o no carga, no se queda cargando para siempre; le explicamos qué hacer y le damos la opción de reintentar o ver el buffet en 3D sin cámara. Ahora Ismael les explica cómo el cliente cotiza su evento.</div>
 
   <p><b>Si el profesor pregunta…</b></p>
   <ul>
@@ -161,26 +163,39 @@ falta leerlos palabra por palabra.</p>
 </div>
 
 <div class="persona">
-  <h3>3. Jan Camarena · Cotización, pruebas, publicación y conclusiones</h3>
+  <h3>3. Ismael Mariano · Cotización, encuesta y publicación</h3>
   <p class="muestra"><span class="etiqueta">Mostrar</span> inicio → bajar a «Cotiza tu evento» → marcar notas en la encuesta → «Cotizar por WhatsApp» (mostrar el mensaje, sin enviarlo) → repositorio en GitHub → Settings › Pages.</p>
 
-  <p><b>a) Cotización y encuesta TAM (1 min)</b></p>
-  <div class="dice">Todo el recorrido termina en una acción para el negocio: cotizar. El cliente califica de 1 a 5 qué tan útil y qué tan fácil le pareció la experiencia; eso se basa en el modelo TAM de aceptación de tecnología. Al tocar «Cotizar por WhatsApp», se abre el chat con el mensaje ya escrito y sus notas incluidas. Así el negocio recibe el cliente y su opinión al mismo tiempo, sin guardar datos en ningún servidor.</div>
+  <p><b>a) Cotización y encuesta TAM (1 min 30 s)</b></p>
+  <div class="dice">Todo el recorrido termina en una acción para el negocio: cotizar. El cliente califica de 1 a 5 qué tan útil y qué tan fácil le pareció la experiencia; eso se basa en el modelo TAM de aceptación de tecnología. Al tocar «Cotizar por WhatsApp», se abre el chat del negocio con el mensaje ya escrito y sus notas incluidas. Así el negocio recibe el cliente y su opinión al mismo tiempo, sin guardar datos en ningún servidor.</div>
+  <div class="dice">El mismo botón de cotizar está en el recorrido, en el visor 3D y en la realidad aumentada, para que el cliente pueda pedir su cotización en cuanto se convence.</div>
 
-  <p><b>b) Pruebas (1 min 30 s)</b></p>
-  <div class="dice">Probamos la experiencia con la hoja de pruebas del curso: pruebas funcionales, de rendimiento, de usabilidad y de compatibilidad, en formato de celular. Encontramos y corregimos fallos reales. El más grave: en la realidad aumentada, si se negaba la cámara, la página se quedaba cargando para siempre; ahora muestra un aviso con opciones. Otro: en el visor, con el celular en vertical, el buffet salía cortado; ahora la cámara se ajusta al ancho de la pantalla. Y por pedido, cambiamos la cocina dibujada en 3D por fotos 360° reales.</div>
-
-  <p><b>c) Publicación (40 s)</b></p>
-  <div class="dice">Trabajamos con Git y GitHub: cada cambio tiene su commit con una descripción. El proyecto está publicado con GitHub Pages, que nos da una dirección con HTTPS, necesaria para la cámara y el giroscopio. Cualquier persona lo abre en saucy507.github.io/banquete-inmersivo.</div>
-
-  <p><b>d) Conclusiones y cierre (1 min)</b></p>
-  <div class="dice">En conclusión, logramos los cuatro requisitos del proyecto en una sola experiencia: un recorrido 360° con fotos reales, modelos 3D interactivos, realidad aumentada sobre el catálogo y una navegación clara. Aprendimos que separar los datos del código facilita los cambios, como pasar de una cocina 3D a fotos reales sin rehacer todo, y que probar en condiciones reales del celular es tan importante como programar. Para el negocio es una herramienta de venta que genera confianza y termina en una cotización. Muchas gracias; quedamos atentos a sus preguntas.</div>
+  <p><b>b) Publicación (1 min 30 s)</b></p>
+  <div class="dice">Trabajamos con Git y GitHub: cada cambio va en su propia rama, se une con un pull request y los pendientes quedan como issues. El proyecto está publicado con GitHub Pages, que nos da una dirección con HTTPS, necesaria para usar la cámara y el giroscopio del celular. Cualquier persona lo abre en saucy507.github.io/banquete-inmersivo, sin instalar nada. Ahora Jan les cuenta cómo lo probamos.</div>
 
   <p><b>Si el profesor pregunta…</b></p>
   <ul>
-    <li><b>¿Qué falta?</b> Probar en Android e iPhone con datos móviles, poner el número real de WhatsApp e imprimir el catálogo con el marcador.</li>
-    <li><b>¿Cuánto pesa?</b> El recorrido unos 4 MB y la RA unos 4,4 MB, incluyendo las librerías.</li>
+    <li><b>¿A dónde llega la cotización?</b> Al WhatsApp del negocio, que está configurado en un solo archivo, <code>config.js</code>.</li>
+    <li><b>¿Se guardan las respuestas de la encuesta?</b> No; viajan dentro del mensaje de WhatsApp y solo llegan si el cliente lo envía.</li>
     <li><b>¿Qué es GitHub Pages?</b> Un servicio gratuito de GitHub que publica los archivos de un repositorio como sitio web con HTTPS.</li>
+  </ul>
+</div>
+
+<div class="persona">
+  <h3>4. Jan Camarena · Pruebas y conclusiones</h3>
+  <p class="muestra"><span class="etiqueta">Mostrar</span> la hoja de pruebas del informe → la RA sin permiso de cámara (aviso con «Reintentar») → el visor 3D en vertical → la cocina industrial en 360°.</p>
+
+  <p><b>a) Pruebas y hallazgos (1 min 30 s)</b></p>
+  <div class="dice">Probamos la experiencia con la hoja de pruebas del curso: pruebas funcionales, de rendimiento, de usabilidad y de compatibilidad, en formato de celular. Encontramos y corregimos fallos reales. El más grave: en la realidad aumentada, si se negaba la cámara, la página se quedaba cargando para siempre; ahora muestra un aviso con opciones. Otro: en el visor, con el celular en vertical, el buffet salía cortado; ahora la cámara se ajusta al ancho de la pantalla. Y por pedido, cambiamos la cocina dibujada en 3D por una foto 360° de una cocina industrial real, como las que preparan banquetes.</div>
+
+  <p><b>b) Conclusiones y cierre (1 min 30 s)</b></p>
+  <div class="dice">En conclusión, logramos los cuatro requisitos del proyecto en una sola experiencia: un recorrido 360° con fotos reales, modelos 3D interactivos, realidad aumentada sobre el catálogo y una navegación clara. Aprendimos que separar los datos del código facilita los cambios, como cambiar la cocina sin rehacer el recorrido, y que probar en condiciones reales del celular es tan importante como programar. Para el negocio es una herramienta de venta que genera confianza y termina en una cotización. Muchas gracias; quedamos atentos a sus preguntas.</div>
+
+  <p><b>Si el profesor pregunta…</b></p>
+  <ul>
+    <li><b>¿Qué falta?</b> Probar en Android e iPhone con datos móviles, completar la prueba cruzada con otro equipo e imprimir el catálogo con el marcador.</li>
+    <li><b>¿Cuánto pesa?</b> El recorrido unos 4 MB y la RA unos 4,4 MB, incluyendo las librerías.</li>
+    <li><b>¿Cuál fue el fallo más grave?</b> La carga infinita de la RA cuando se negaba la cámara; era crítico porque dejaba al usuario sin salida.</li>
   </ul>
 </div>
 
@@ -191,7 +206,7 @@ falta leerlos palabra por palabra.</p>
   <li>En iPhone, aceptar el permiso de movimiento al pulsar «Iniciar recorrido» y el de cámara en la RA.</li>
   <li><b>Plan B:</b> si falla la cámara o el internet, mostrar el visor 3D (no usa cámara) y las capturas de la documentación.</li>
   <li>No enviar el mensaje de WhatsApp durante la demo: basta con mostrar que se abre con el texto escrito.</li>
-  <li>Ensayar las transiciones: Iván termina presentando a Royer, y Royer termina presentando a Jan.</li>
+  <li>Ensayar las transiciones: Iván presenta a Royer, Royer a Ismael e Ismael a Jan.</li>
 </ul>
 
 </body>
