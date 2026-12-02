@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Del fogón al evento · Exposición</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --verde: #14352b;
+  --verde2: #1f5c46;
+  --crema: #f6efe2;
+  --papel: #fbf7ef;
+  --azafran: #e8a33d;
+  --terracota: #b0482a;
+  --tinta: #1b1a17;
+  --suave: #4b4a3f;
+  --suave-osc: #cfe0d6;
+}
+
+section {
+  padding: 128px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  background: var(--crema);
+  color: var(--tinta);
+  font-family: 'Nunito Sans', Arial, sans-serif;
+}
+section.oscuro { background: var(--verde); color: var(--papel); }
+section.acento { background: var(--terracota); color: var(--papel); justify-content: center; }
+
+h1, h2, h3 { font-family: 'Bitter', Georgia, serif; margin: 0; }
+h1 { font-size: 120px; font-weight: 700; line-height: 1.05; }
+h2 { font-size: 72px; font-weight: 700; line-height: 1.1; color: var(--verde); }
+section.oscuro h2, section.acento h2 { color: var(--papel); }
+h3 { font-size: 40px; font-weight: 700; line-height: 1.15; }
+p { font-size: 32px; line-height: 1.4; margin: 0; }
+
+/* Quién presenta: aparece arriba de cada diapositiva */
+.chip { align-self: flex-start; background: var(--azafran); color: var(--tinta); font-size: 24px; font-weight: 700; padding: 8px 22px; border-radius: 40px; }
+
+.lead { color: var(--suave); }
+section.oscuro .lead { color: var(--suave-osc); }
+section.acento .lead { color: var(--papel); }
+.peq { font-size: 24px; }
+.destacado { font-size: 44px; font-weight: 700; color: var(--azafran); }
+.url { font-size: 24px; font-weight: 700; color: var(--terracota); }
+section.oscuro .url { color: var(--azafran); }
+
+.fila { display: flex; gap: 32px; }
+.dos { display: flex; gap: 96px; align-items: center; flex: 1; }
+.col { flex: 1; display: flex; flex-direction: column; gap: 28px; }
+
+.tarjeta { flex: 1; background: var(--papel); border-radius: 20px; border-top: 6px solid var(--azafran); padding: 36px; display: flex; flex-direction: column; gap: 12px; }
+section.oscuro .tarjeta { background: var(--verde2); }
+.tarjeta .texto { font-size: 24px; color: var(--suave); }
+section.oscuro .tarjeta .texto { color: var(--suave-osc); }
+
+.num { font-family: 'Bitter', Georgia, serif; font-size: 44px; font-weight: 700; color: var(--terracota); line-height: 1; }
+section.oscuro .num { color: var(--azafran); }
+.grande { font-family: 'Bitter', Georgia, serif; font-size: 72px; font-weight: 700; color: var(--azafran); line-height: 1; }
+
+.item { border-left: 6px solid var(--azafran); padding-left: 28px; display: flex; flex-direction: column; gap: 4px; }
+.item .texto { font-size: 28px; color: var(--suave); }
+section.oscuro .item .texto { color: var(--suave-osc); }
+
+.telefono { border: 10px solid var(--tinta); border-radius: 44px; object-fit: cover; }
+.qr { border-radius: 16px; object-fit: contain; }
+
+/* Entrada suave de tarjetas y pasos, escalonada con --i */
+@keyframes sube { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.entra { animation: sube 500ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+html, body { margin: 0; height: 100%; background: #0b1a14; overflow: hidden; }
+* { margin: 0; }
+#escenario { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+#escenario > section { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: hidden; }
+#escenario > section:not(.activa) { display: none; }
+table { border-collapse: separate; border-spacing: 0; border: solid #0003; border-width: 2px 0 0 2px; }
+th, td { padding: .35em .6em; text-align: left; border: solid #0003; border-width: 0 2px 2px 0; }
+#controles { position: fixed; right: 16px; bottom: 16px; display: flex; gap: 8px; align-items: center; font: 600 16px 'Nunito Sans', Arial, sans-serif; color: #f6efe2; }
+#controles button { width: 44px; height: 44px; border: 0; border-radius: 10px; background: rgba(246,239,226,.16); color: #f6efe2; font-size: 20px; cursor: pointer; }
+#contador { background: rgba(11,26,20,.7); padding: 6px 10px; border-radius: 8px; }
+</style>
+</head>
+<body>
+<div id="escenario">
+<section id="portada" class="oscuro" data-transition="fade">
+<div class="dos">
+<div class="col">
+<p class="chip">Tecnologías Inmersivas · PROG 409 · UNACHI</p>
+<h1>Del fogón al evento</h1>
+<p class="destacado">Experiencia inmersiva para Servicios de Alimentación de Chiriquí, S.A.</p>
+<p class="lead">Recorrido 360° · Modelos 3D · Realidad aumentada · Cotización por WhatsApp</p>
+<p class="peq">Iván Nicholson · Royer Girón · Ismael Mariano · Jan Camarena</p>
+</div>
+<div class="tarjeta entra" style="flex: 0 0 auto; width: 440px; align-items: center; --i: 2">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMzkwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDM5djM5aC0zOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTIgMGgxbTQgMGgzbTcgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMSAwaDNtMSAwaDJtMiAwaDJtMSAwaDJtNSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTcgMGg1bTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoNm01IDBoMW0yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yNSAxaDJtNSAwaDJtNSAwaDFtLTIyIDFoMW0xIDBoNG0xIDBoMW00IDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0xIDBoMW0tMzIgMWgybTIgMGgxbTMgMGgzbTEgMGgzbTIgMGgzbTEgMGgxbTEgMGgxbTQgMGgzbS0zMSAxaDJtNCAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDVtLTMyIDFoMW01IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0tMzIgMWg0bTIgMGgybTIgMGgxbTQgMGg1bTMgMGgybTEgMGgxbTQgMGgxbS0zMiAxaDFtMSAwaDFtMSAwaDJtMiAwaDNtMSAwaDNtMiAwaDJtNCAwaDJtMiAwaDFtMSAwaDFtLTI5IDFoM20xIDBoMm0xIDBoMW00IDBoMW01IDBoNG0zIDBoMm0xIDBoMW0tMjkgMWgxbTIgMGgxbTMgMGg0bTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbS0zMSAxaDFtMyAwaDFtMSAwaDNtMiAwaDFtMSAwaDFtMSAwaDNtMyAwaDdtLTI3IDFoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoM20zIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgxbTIgMGgxbTEgMGgybTIgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDRtMiAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMyAwaDFtMSAwaDRtLTMyIDFoM20zIDBoMW0yIDBoMW0yIDBoMW01IDBoMW01IDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0tMzMgMWgzbTEgMGgybTEgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgybTMgMGgzbS0zMCAxaDFtNSAwaDRtNCAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtNCAwaDJtLTMzIDFoMW0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgybTMgMGg0bTEgMGgxbTIgMGgzbTIgMGgzbTEgMGg4bS0yMiAxaDNtMiAwaDNtMSAwaDFtNSAwaDJtMyAwaDFtMSAwaDJtLTMyIDFoN201IDBoMW0yIDBoMW0xIDBoNW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMm0tMzIgMWgxbTUgMGgxbTEgMGgybTIgMGg2bTEgMGgxbTMgMGgybTMgMGgzbS0zMSAxaDFtMSAwaDNtMSAwaDFtMSAwaDdtNyAwaDdtMyAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoNG0xIDBoMW0xIDBoM20yIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTQgMGgxbTEgMGgzbTEgMGg0bTIgMGgzbTEgMGgzbTEgMGgybS0zMyAxaDFtNSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMiAwaDdtLTMzIDFoN20yIDBoMW0yIDBoMm00IDBoMm0zIDBoMm0yIDBoMiIvPjwvZz48L3N2Zz4K" alt="Código QR de la página saucy507.github.io/banquete-inmersivo" style="width: 340px; height: 340px">
+<p class="texto" style="text-align: center">Escaneen para abrir la página en su celular</p>
+</div>
+</div>
+</section>
+<section id="abranlo">
+<h2>Ábranlo en su celular mientras presentamos</h2>
+<p class="lead">Sin instalar nada: escaneen con la cámara del celular.</p>
+<div class="fila">
+<div class="tarjeta entra" style="--i: 1; gap: 24px">
+<div class="fila" style="align-items: center">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMzkwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDM5djM5aC0zOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTIgMGgxbTQgMGgzbTcgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMSAwaDNtMSAwaDJtMiAwaDJtMSAwaDJtNSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTcgMGg1bTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoNm01IDBoMW0yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yNSAxaDJtNSAwaDJtNSAwaDFtLTIyIDFoMW0xIDBoNG0xIDBoMW00IDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0xIDBoMW0tMzIgMWgybTIgMGgxbTMgMGgzbTEgMGgzbTIgMGgzbTEgMGgxbTEgMGgxbTQgMGgzbS0zMSAxaDJtNCAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDVtLTMyIDFoMW01IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0tMzIgMWg0bTIgMGgybTIgMGgxbTQgMGg1bTMgMGgybTEgMGgxbTQgMGgxbS0zMiAxaDFtMSAwaDFtMSAwaDJtMiAwaDNtMSAwaDNtMiAwaDJtNCAwaDJtMiAwaDFtMSAwaDFtLTI5IDFoM20xIDBoMm0xIDBoMW00IDBoMW01IDBoNG0zIDBoMm0xIDBoMW0tMjkgMWgxbTIgMGgxbTMgMGg0bTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbS0zMSAxaDFtMyAwaDFtMSAwaDNtMiAwaDFtMSAwaDFtMSAwaDNtMyAwaDdtLTI3IDFoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoM20zIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgxbTIgMGgxbTEgMGgybTIgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDRtMiAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMyAwaDFtMSAwaDRtLTMyIDFoM20zIDBoMW0yIDBoMW0yIDBoMW01IDBoMW01IDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0tMzMgMWgzbTEgMGgybTEgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgybTMgMGgzbS0zMCAxaDFtNSAwaDRtNCAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtNCAwaDJtLTMzIDFoMW0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgybTMgMGg0bTEgMGgxbTIgMGgzbTIgMGgzbTEgMGg4bS0yMiAxaDNtMiAwaDNtMSAwaDFtNSAwaDJtMyAwaDFtMSAwaDJtLTMyIDFoN201IDBoMW0yIDBoMW0xIDBoNW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMm0tMzIgMWgxbTUgMGgxbTEgMGgybTIgMGg2bTEgMGgxbTMgMGgybTMgMGgzbS0zMSAxaDFtMSAwaDNtMSAwaDFtMSAwaDdtNyAwaDdtMyAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoNG0xIDBoMW0xIDBoM20yIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTQgMGgxbTEgMGgzbTEgMGg0bTIgMGgzbTEgMGgzbTEgMGgybS0zMyAxaDFtNSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMiAwaDdtLTMzIDFoN20yIDBoMW0yIDBoMm00IDBoMm0zIDBoMm0yIDBoMiIvPjwvZz48L3N2Zz4K" alt="Código QR de la página principal" style="width: 400px; height: 400px">
+<div class="col" style="gap: 12px">
+<p class="num">1</p>
+<h3>La página completa</h3>
+<p class="texto">Recorrido 360°, buffet en 3D y cotización por WhatsApp.</p>
+</div>
+</div>
+<p class="url">saucy507.github.io/banquete-inmersivo</p>
+</div>
+<div class="tarjeta entra" style="--i: 2; gap: 24px">
+<div class="fila" style="align-items: center">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MzAiIGhlaWdodD0iNDMwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDQzdjQzaC00M3oiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTEgMGgybTQgMGgxbTIgMGgxbTMgMGgzbTIgMGgxbTMgMGg3bS0zNyAxaDFtNSAwaDFtMSAwaDNtNSAwaDFtMSAwaDFtMSAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtNSAwaDFtLTM3IDFoMW0xIDBoM20xIDBoMW00IDBoMm0yIDBoMm0zIDBoNG0yIDBoM20xIDBoMW0xIDBoM20xIDBoMW0tMzcgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGg2bTEgMGgybTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0zNyAxaDFtMSAwaDNtMSAwaDFtMyAwaDNtMSAwaDFtMyAwaDJtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTM3IDFoMW01IDBoMW0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoNW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW01IDBoMW0tMzcgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yOCAxaDNtMSAwaDVtMSAwaDJtMSAwaDNtMiAwaDJtLTI4IDFoMW00IDBoM20yIDBoMm0xIDBoMW0xIDBoM20zIDBoMW0xIDBoMW00IDBoMW01IDBoMm0tMzYgMWgxbTIgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbTMgMGg2bTMgMGgzbTEgMGgxbS0zNCAxaDFtMiAwaDNtMSAwaDJtMSAwaDJtMiAwaDFtMyAwaDFtNCAwaDRtMSAwaDFtMSAwaDFtMSAwaDNtLTM2IDFoMm0yIDBoMW0yIDBoMW0xIDBoNG01IDBoMm0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0tMzMgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgxbS0yNiAxaDFtMSAwaDEwbTEgMGgxbTQgMGgxbTIgMGg0bTEgMGgxbTIgMGgybS0zNiAxaDJtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtNCAwaDRtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtLTM3IDFoM20xIDBoMm0zIDBoMm0zIDBoMW01IDBoMW01IDBoMW0yIDBoNm0xIDBoMW0tMzUgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTQgMGgzbTIgMGgxbTMgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbS0zNSAxaDNtMyAwaDFtMSAwaDhtMSAwaDRtMSAwaDJtMSAwaDNtMSAwaDFtMSAwaDFtLTMzIDFoMW0yIDBoMW0xIDBoMW0zIDBoMm0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20zIDBoMm0xIDBoMW01IDBoMW0tMzcgMWgxbTEgMGgxbTIgMGgxbTIgMGgzbTIgMGg0bTMgMGgxbTEgMGgxbTEgMGgxbTUgMGgybTMgMGgybS0zNyAxaDJtMSAwaDJtMSAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDVtNCAwaDJtMiAwaDhtLTM3IDFoMW0yIDBoMm0zIDBoMm0xIDBoMW0xIDBoNG0yIDBoMW0zIDBoMW0yIDBoM20yIDBoMm0xIDBoMW0tMzIgMWgxbTEgMGgybTEgMGgybTUgMGgybTEgMGgxbTEgMGgxbTYgMGgxbTggMGgxbS0zNyAxaDFtMiAwaDFtOCAwaDJtMyAwaDJtOCAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtLTM2IDFoMm0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0yIDBoMW0xIDBoMW00IDBoNG0xIDBoMW0xIDBoMm0tMzIgMWgxbTEgMGgxbTEgMGgxbTUgMGgzbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbTMgMGgzbS0zMCAxaDFtMiAwaDFtMSAwaDJtNCAwaDJtNCAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtMiAwaDJtMSAwaDRtLTM3IDFoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoNG0xIDBoMW0xIDBoMm0zIDBoMW00IDBoMW0yIDBoNW0tMzcgMWgxbTIgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTQgMGgzbTIgMGgybTEgMGgxMG0xIDBoMW0tMjkgMWg1bTEgMGgxbTEgMGg0bTEgMGgzbTEgMGgxbTIgMGgxbTMgMGgybTEgMGgxbS0zNiAxaDdtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDFtNSAwaDFtNCAwaDFtMSAwaDFtMSAwaDVtLTM3IDFoMW01IDBoMW0zIDBoMm0xIDBoMW0xIDBoMm0zIDBoMm0yIDBoMW0zIDBoMW0zIDBoMm0xIDBoMm0tMzcgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bTEgMGg5bTEgMGgzbS0zNyAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDJtMyAwaDNtMSAwaDFtMSAwaDFtMiAwaDRtMSAwaDFtMiAwaDFtMSAwaDFtLTM2IDFoMW0xIDBoM20xIDBoMW0zIDBoMW00IDBoMm0zIDBoMW0xIDBoM20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMzcgMWgxbTUgMGgxbTEgMGg1bTMgMGgxbTYgMGgxbTIgMGgxbTEgMGg0bTEgMGgxbTIgMGgxbS0zNyAxaDdtMiAwaDFtNCAwaDFtMyAwaDNtMyAwaDFtMyAwaDNtMSAwaDJtMiAwaDEiLz48L2c+PC9zdmc+Cg==" alt="Código QR del catálogo vivo en realidad aumentada" style="width: 400px; height: 400px">
+<div class="col" style="gap: 12px">
+<p class="num">2</p>
+<h3>El catálogo vivo (RA)</h3>
+<p class="texto">Ábranlo ahora; la página del catálogo la pondremos en pantalla para que apunten la cámara.</p>
+</div>
+</div>
+<p class="url">saucy507.github.io/banquete-inmersivo/ra.html</p>
+</div>
+</div>
+<p class="peq lead">En iPhone, escaneen con la app Cámara para que se abra en Safari.</p>
+</section>
+<section id="agenda" style="justify-content: center">
+<h2>Así presentamos</h2>
+<p class="lead">Unos 14 minutos y luego preguntas. Cada uno muestra su parte en el celular.</p>
+<div class="fila">
+<div class="tarjeta entra" style="--i: 1">
+<p class="num">1</p>
+<h3>Iván Nicholson</h3>
+<p class="texto">El problema, la página de inicio y el recorrido 360° por la cocina</p>
+<p class="peq" style="font-weight: 700">4 min</p>
+</div>
+<div class="tarjeta entra" style="--i: 2">
+<p class="num">2</p>
+<h3>Royer Girón</h3>
+<p class="texto">Modelos 3D, visor del buffet y realidad aumentada, con prueba en vivo</p>
+<p class="peq" style="font-weight: 700">4 min</p>
+</div>
+<div class="tarjeta entra" style="--i: 3">
+<p class="num">3</p>
+<h3>Ismael Mariano</h3>
+<p class="texto">Cotización por WhatsApp, encuesta y publicación en GitHub</p>
+<p class="peq" style="font-weight: 700">3 min</p>
+</div>
+<div class="tarjeta entra" style="--i: 4">
+<p class="num">4</p>
+<h3>Jan Camarena</h3>
+<p class="texto">Pruebas, fallos corregidos y conclusiones</p>
+<p class="peq" style="font-weight: 700">3 min</p>
+</div>
+</div>
+</section>
+<section id="problema" class="acento">
+<p class="chip">1 · Iván Nicholson</p>
+<h2 style="font-size: 96px; width: 1500px">Quien contrata un banquete paga por comida que nunca ve preparar.</h2>
+<p class="lead" style="width: 1300px">Por eso le mostramos el camino completo de la comida, desde el celular y sin instalar nada.</p>
+</section>
+<section id="ruta" style="justify-content: center">
+<p class="chip">1 · Iván Nicholson</p>
+<h2>La ruta de la comida</h2>
+<div class="fila" style="gap: 24px">
+<div class="tarjeta entra" style="--i: 1; padding: 28px">
+<p class="num">1</p>
+<h3>Fogón</h3>
+<p class="texto">Se cocina en ollas grandes en la cocina.</p>
+</div>
+<div class="tarjeta entra" style="--i: 2; padding: 28px">
+<p class="num">2</p>
+<h3>Bandejas</h3>
+<p class="texto">Cada alimento va en su bandeja tapada.</p>
+</div>
+<div class="tarjeta entra" style="--i: 3; padding: 28px">
+<p class="num">3</p>
+<h3>Traslado</h3>
+<p class="texto">Viaja en hieleras térmicas al salón.</p>
+</div>
+<div class="tarjeta entra" style="--i: 4; padding: 28px">
+<p class="num">4</p>
+<h3>Chafing dishes</h3>
+<p class="texto">Se mantiene caliente en el buffet.</p>
+</div>
+<div class="tarjeta entra" style="--i: 5; padding: 28px">
+<p class="num">5</p>
+<h3>Al plato</h3>
+<p class="texto">Se sirve a cada invitado.</p>
+</div>
+</div>
+<p class="lead">Y al final, el cliente cotiza su evento por WhatsApp.</p>
+</section>
+<section id="tres-experiencias">
+<div class="dos">
+<div class="col">
+<p class="chip">1 · Iván Nicholson</p>
+<h2>Una página, tres experiencias</h2>
+<div class="item entra" style="--i: 1">
+<h3>Recorrido por la cocina</h3>
+<p class="texto">Fotos 360° reales de una cocina industrial y del salón.</p>
+</div>
+<div class="item entra" style="--i: 2">
+<h3>Buffet en 3D</h3>
+<p class="texto">Se gira con el dedo y se abren las tapas; no necesita cámara.</p>
+</div>
+<div class="item entra" style="--i: 3">
+<h3>Catálogo vivo</h3>
+<p class="texto">Realidad aumentada sobre la página impresa del catálogo.</p>
+</div>
+<p class="peq lead">Se ven en cualquier orden; en cada pantalla está «← Inicio».</p>
+</div>
+<img class="telefono" src="docs/capturas/01-inicio.jpg" alt="Página de inicio de la experiencia en un celular" style="width: 360px; height: 780px">
+</div>
+</section>
+<section id="recorrido-360" class="oscuro">
+<div class="dos">
+<div class="col">
+<p class="chip">1 · Iván Nicholson</p>
+<h2>Recorrido 360° por una cocina industrial</h2>
+<div class="item entra" style="--i: 1">
+<h3>7 puntos sobre la foto</h3>
+<p class="texto">Refrigeración, estufa y horno, despensa, emplatado, despacho y salón.</p>
+</div>
+<div class="item entra" style="--i: 2">
+<h3>Toque o mirada</h3>
+<p class="texto">Se toca un punto o se mira 1,5 s con el cursor; se abre su información.</p>
+</div>
+<div class="item entra" style="--i: 3">
+<h3>Del despacho al salón</h3>
+<p class="texto">La foto cambia con un fundido y aparece el buffet 3D montado.</p>
+</div>
+</div>
+<img class="telefono" src="docs/capturas/03-cocina-360.jpg" alt="Recorrido 360° por la cocina con el punto Estufa y horno" style="width: 360px; height: 780px">
+</div>
+</section>
+<section id="por-dentro">
+<p class="chip">1 · Iván Nicholson</p>
+<h2>Cómo funciona por dentro</h2>
+<img src="docs/capturas/09-foto360-cocina.jpg" alt="Foto 360° equirectangular de la cocina industrial" style="width: 1664px; height: 400px; object-fit: cover; border-radius: 20px">
+<div class="fila" style="gap: 64px">
+<p class="lead" style="flex: 1">La foto es <b>equirectangular</b> (el doble de ancha que de alta). A-Frame la envuelve en una esfera con <b>a-sky</b>.</p>
+<p class="lead" style="flex: 1">Cada punto se guarda en <b>puntos.json</b> con dos ángulos; el código los convierte en una posición 3D. Para cambiar un texto, solo se edita el JSON.</p>
+</div>
+</section>
+<section id="modelos-3d" class="oscuro">
+<div class="dos">
+<div class="col">
+<p class="chip">2 · Royer Girón</p>
+<h2>Modelos 3D y visor del buffet</h2>
+<div class="item entra" style="--i: 1">
+<h3>Formato .glb, menos de 200 KB</h3>
+<p class="texto">Geometría y materiales en un archivo liviano que carga rápido en el celular.</p>
+</div>
+<div class="item entra" style="--i: 2">
+<h3>Tapa con bisagra</h3>
+<p class="texto">El chafing dish va en dos piezas, base y tapa, para que la tapa se abra al tocarla.</p>
+</div>
+<div class="item entra" style="--i: 3">
+<h3>Un buffet, tres escenas</h3>
+<p class="texto">buffet.js arma la mesa, la comida y el plato en el visor, el salón y la RA.</p>
+</div>
+</div>
+<img class="telefono" src="docs/capturas/06-visor-3d.jpg" alt="Visor 3D del buffet con tres chafing dishes" style="width: 360px; height: 780px">
+</div>
+</section>
+<section id="catalogo-vivo">
+<div class="dos">
+<div class="col">
+<p class="chip">2 · Royer Girón</p>
+<h2>Catálogo vivo en realidad aumentada</h2>
+<div class="item entra" style="--i: 1">
+<h3>Marcador: la página del catálogo</h3>
+<p class="texto">MindAR la reconoce con la cámara y ancla el buffet encima.</p>
+</div>
+<div class="item entra" style="--i: 2">
+<h3>Se toca para interactuar</h3>
+<p class="texto">Cada tapa se abre al tocarla y muestra el plato; la tarjeta naranja abre WhatsApp.</p>
+</div>
+<div class="item entra" style="--i: 3">
+<h3>Funciona en iPhone y Android</h3>
+<p class="texto">Pide la cámara al tocar el botón y, si falla, ofrece «Reintentar», «Ver en 3D» o «Volver».</p>
+</div>
+</div>
+<img class="telefono" src="docs/capturas/07-ra-intro.jpg" alt="La realidad aumentada sobre la página del catálogo con las tapas abiertas" style="width: 360px; height: 780px">
+</div>
+</section>
+<section id="pruebenlo" class="oscuro">
+<div class="dos" style="gap: 80px">
+<div class="col" style="gap: 24px">
+<p class="chip">2 · Royer Girón · prueba en vivo</p>
+<h2>Pruébenlo ahora</h2>
+<div class="fila entra" style="--i: 1; align-items: center; gap: 28px">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MzAiIGhlaWdodD0iNDMwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDQzdjQzaC00M3oiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTEgMGgybTQgMGgxbTIgMGgxbTMgMGgzbTIgMGgxbTMgMGg3bS0zNyAxaDFtNSAwaDFtMSAwaDNtNSAwaDFtMSAwaDFtMSAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtNSAwaDFtLTM3IDFoMW0xIDBoM20xIDBoMW00IDBoMm0yIDBoMm0zIDBoNG0yIDBoM20xIDBoMW0xIDBoM20xIDBoMW0tMzcgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGg2bTEgMGgybTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0zNyAxaDFtMSAwaDNtMSAwaDFtMyAwaDNtMSAwaDFtMyAwaDJtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTM3IDFoMW01IDBoMW0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoNW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW01IDBoMW0tMzcgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yOCAxaDNtMSAwaDVtMSAwaDJtMSAwaDNtMiAwaDJtLTI4IDFoMW00IDBoM20yIDBoMm0xIDBoMW0xIDBoM20zIDBoMW0xIDBoMW00IDBoMW01IDBoMm0tMzYgMWgxbTIgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbTMgMGg2bTMgMGgzbTEgMGgxbS0zNCAxaDFtMiAwaDNtMSAwaDJtMSAwaDJtMiAwaDFtMyAwaDFtNCAwaDRtMSAwaDFtMSAwaDFtMSAwaDNtLTM2IDFoMm0yIDBoMW0yIDBoMW0xIDBoNG01IDBoMm0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0tMzMgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgxbS0yNiAxaDFtMSAwaDEwbTEgMGgxbTQgMGgxbTIgMGg0bTEgMGgxbTIgMGgybS0zNiAxaDJtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtNCAwaDRtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtLTM3IDFoM20xIDBoMm0zIDBoMm0zIDBoMW01IDBoMW01IDBoMW0yIDBoNm0xIDBoMW0tMzUgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTQgMGgzbTIgMGgxbTMgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbS0zNSAxaDNtMyAwaDFtMSAwaDhtMSAwaDRtMSAwaDJtMSAwaDNtMSAwaDFtMSAwaDFtLTMzIDFoMW0yIDBoMW0xIDBoMW0zIDBoMm0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20zIDBoMm0xIDBoMW01IDBoMW0tMzcgMWgxbTEgMGgxbTIgMGgxbTIgMGgzbTIgMGg0bTMgMGgxbTEgMGgxbTEgMGgxbTUgMGgybTMgMGgybS0zNyAxaDJtMSAwaDJtMSAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDVtNCAwaDJtMiAwaDhtLTM3IDFoMW0yIDBoMm0zIDBoMm0xIDBoMW0xIDBoNG0yIDBoMW0zIDBoMW0yIDBoM20yIDBoMm0xIDBoMW0tMzIgMWgxbTEgMGgybTEgMGgybTUgMGgybTEgMGgxbTEgMGgxbTYgMGgxbTggMGgxbS0zNyAxaDFtMiAwaDFtOCAwaDJtMyAwaDJtOCAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtLTM2IDFoMm0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0yIDBoMW0xIDBoMW00IDBoNG0xIDBoMW0xIDBoMm0tMzIgMWgxbTEgMGgxbTEgMGgxbTUgMGgzbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbTMgMGgzbS0zMCAxaDFtMiAwaDFtMSAwaDJtNCAwaDJtNCAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtMiAwaDJtMSAwaDRtLTM3IDFoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoNG0xIDBoMW0xIDBoMm0zIDBoMW00IDBoMW0yIDBoNW0tMzcgMWgxbTIgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTQgMGgzbTIgMGgybTEgMGgxMG0xIDBoMW0tMjkgMWg1bTEgMGgxbTEgMGg0bTEgMGgzbTEgMGgxbTIgMGgxbTMgMGgybTEgMGgxbS0zNiAxaDdtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDFtNSAwaDFtNCAwaDFtMSAwaDFtMSAwaDVtLTM3IDFoMW01IDBoMW0zIDBoMm0xIDBoMW0xIDBoMm0zIDBoMm0yIDBoMW0zIDBoMW0zIDBoMm0xIDBoMm0tMzcgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bTEgMGg5bTEgMGgzbS0zNyAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDJtMyAwaDNtMSAwaDFtMSAwaDFtMiAwaDRtMSAwaDFtMiAwaDFtMSAwaDFtLTM2IDFoMW0xIDBoM20xIDBoMW0zIDBoMW00IDBoMm0zIDBoMW0xIDBoM20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMzcgMWgxbTUgMGgxbTEgMGg1bTMgMGgxbTYgMGgxbTIgMGgxbTEgMGg0bTEgMGgxbTIgMGgxbS0zNyAxaDdtMiAwaDFtNCAwaDFtMyAwaDNtMyAwaDFtMyAwaDNtMSAwaDJtMiAwaDEiLz48L2c+PC9zdmc+Cg==" alt="Código QR del catálogo vivo en realidad aumentada" style="width: 220px; height: 220px">
+<div class="col" style="gap: 4px">
+<p class="num">1</p>
+<p>Escaneen este código, o vuelvan al que abrieron al inicio.</p>
+</div>
+</div>
+<div class="item entra" style="--i: 2">
+<p><b>2.</b> Toquen «Activar cámara» y permitan el acceso.</p>
+</div>
+<div class="item entra" style="--i: 3">
+<p><b>3.</b> Apunten a la página de la derecha, completa dentro del recuadro.</p>
+</div>
+<div class="item entra" style="--i: 4">
+<p><b>4.</b> Toquen una tapa para ver la comida.</p>
+</div>
+</div>
+<img src="assets/marcador/marcador.png" alt="Página 1 del catálogo, el marcador de la realidad aumentada" style="width: 618px; height: 824px; object-fit: contain">
+</div>
+</section>
+<section id="cotizacion" style="justify-content: center">
+<p class="chip">3 · Ismael Mariano</p>
+<h2>Todo termina en una cotización</h2>
+<div class="fila">
+<div class="tarjeta entra" style="--i: 1">
+<p class="num">1</p>
+<h3>Encuesta TAM</h3>
+<p class="texto">El cliente califica de 1 a 5 qué tan útil y qué tan fácil le pareció la experiencia.</p>
+</div>
+<div class="tarjeta entra" style="--i: 2">
+<p class="num">2</p>
+<h3>WhatsApp listo</h3>
+<p class="texto">«Cotizar por WhatsApp» abre el chat del negocio con el mensaje y las notas ya escritos.</p>
+</div>
+<div class="tarjeta entra" style="--i: 3">
+<p class="num">3</p>
+<h3>Sin guardar datos</h3>
+<p class="texto">Las respuestas viajan en el mensaje; no se guardan en ningún servidor.</p>
+</div>
+</div>
+<p class="lead">El mismo botón está en el recorrido, el visor 3D y la realidad aumentada.</p>
+</section>
+<section id="github" class="oscuro" style="justify-content: center">
+<p class="chip">3 · Ismael Mariano</p>
+<h2>Publicado con Git y GitHub Pages</h2>
+<div class="fila">
+<div class="tarjeta entra" style="--i: 1">
+<p class="grande">15</p>
+<h3>Pull requests</h3>
+<p class="texto">Cada cambio en su propia rama, unido a main con un pull request.</p>
+</div>
+<div class="tarjeta entra" style="--i: 2">
+<p class="grande">7</p>
+<h3>Issues</h3>
+<p class="texto">Los pendientes quedan anotados como issues en el repositorio.</p>
+</div>
+<div class="tarjeta entra" style="--i: 3">
+<p class="grande">HTTPS</p>
+<h3>GitHub Pages</h3>
+<p class="texto">Dirección segura, necesaria para usar la cámara y el giroscopio.</p>
+</div>
+</div>
+<div class="fila entra" style="--i: 4; align-items: center; gap: 40px">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMzkwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDM5djM5aC0zOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTIgMGgxbTQgMGgzbTcgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMSAwaDNtMSAwaDJtMiAwaDJtMSAwaDJtNSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTcgMGg1bTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoNm01IDBoMW0yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yNSAxaDJtNSAwaDJtNSAwaDFtLTIyIDFoMW0xIDBoNG0xIDBoMW00IDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0xIDBoMW0tMzIgMWgybTIgMGgxbTMgMGgzbTEgMGgzbTIgMGgzbTEgMGgxbTEgMGgxbTQgMGgzbS0zMSAxaDJtNCAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDVtLTMyIDFoMW01IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0tMzIgMWg0bTIgMGgybTIgMGgxbTQgMGg1bTMgMGgybTEgMGgxbTQgMGgxbS0zMiAxaDFtMSAwaDFtMSAwaDJtMiAwaDNtMSAwaDNtMiAwaDJtNCAwaDJtMiAwaDFtMSAwaDFtLTI5IDFoM20xIDBoMm0xIDBoMW00IDBoMW01IDBoNG0zIDBoMm0xIDBoMW0tMjkgMWgxbTIgMGgxbTMgMGg0bTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbS0zMSAxaDFtMyAwaDFtMSAwaDNtMiAwaDFtMSAwaDFtMSAwaDNtMyAwaDdtLTI3IDFoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoM20zIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgxbTIgMGgxbTEgMGgybTIgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDRtMiAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMyAwaDFtMSAwaDRtLTMyIDFoM20zIDBoMW0yIDBoMW0yIDBoMW01IDBoMW01IDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0tMzMgMWgzbTEgMGgybTEgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgybTMgMGgzbS0zMCAxaDFtNSAwaDRtNCAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtNCAwaDJtLTMzIDFoMW0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgybTMgMGg0bTEgMGgxbTIgMGgzbTIgMGgzbTEgMGg4bS0yMiAxaDNtMiAwaDNtMSAwaDFtNSAwaDJtMyAwaDFtMSAwaDJtLTMyIDFoN201IDBoMW0yIDBoMW0xIDBoNW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMm0tMzIgMWgxbTUgMGgxbTEgMGgybTIgMGg2bTEgMGgxbTMgMGgybTMgMGgzbS0zMSAxaDFtMSAwaDNtMSAwaDFtMSAwaDdtNyAwaDdtMyAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoNG0xIDBoMW0xIDBoM20yIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTQgMGgxbTEgMGgzbTEgMGg0bTIgMGgzbTEgMGgzbTEgMGgybS0zMyAxaDFtNSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMiAwaDdtLTMzIDFoN20yIDBoMW0yIDBoMm00IDBoMm0zIDBoMm0yIDBoMiIvPjwvZz48L3N2Zz4K" alt="Código QR de la página publicada" style="width: 200px; height: 200px">
+<div class="col" style="gap: 8px">
+<p class="lead">Ábranlo en su celular, sin instalar nada:</p>
+<p class="destacado">saucy507.github.io/banquete-inmersivo</p>
+</div>
+</div>
+</section>
+<section id="pruebas" style="justify-content: center">
+<p class="chip">4 · Jan Camarena</p>
+<h2>Probamos y corregimos</h2>
+<table style="font-size: 30px; color: #1b1a17; width: 1664px">
+<tr style="background: #e9dfcb"><th style="width: 12%">Gravedad</th><th style="width: 44%">Fallo encontrado</th><th style="width: 44%">Corrección</th></tr>
+<tr><td>Crítico</td><td>La RA se quedaba cargando si se negaba la cámara</td><td>Aviso con «Reintentar», «Ver en 3D» y «Volver»</td></tr>
+<tr><td>Mayor</td><td>En iPhone la cámara de la RA no abría o quedaba en pausa</td><td>Permiso pedido al tocar, pasos para Safari y video reanudado</td></tr>
+<tr><td>Mayor</td><td>Tocar las tapas en la RA no hacía nada</td><td>El toque ahora alcanza toda la escena de MindAR</td></tr>
+<tr><td>Mayor</td><td>El visor 3D salía cortado con el celular en vertical</td><td>La cámara se ajusta al ancho de la pantalla</td></tr>
+<tr><td>Mayor</td><td>La cocina era dibujada en 3D</td><td>Foto 360° de una cocina industrial real</td></tr>
+<tr><td>Menor</td><td>Faltaba el WhatsApp del negocio</td><td>Número configurado en config.js</td></tr>
+</table>
+</section>
+<section id="requisitos" style="justify-content: center">
+<p class="chip">4 · Jan Camarena</p>
+<h2>Los cuatro requisitos, en una sola experiencia</h2>
+<div class="fila">
+<div class="tarjeta entra" style="--i: 1">
+<p class="grande" style="color: #b0482a">360°</p>
+<h3>Entorno</h3>
+<p class="texto">Cocina industrial y salón con fotos reales y 7 puntos.</p>
+</div>
+<div class="tarjeta entra" style="--i: 2">
+<p class="grande" style="color: #b0482a">3D</p>
+<h3>Modelos</h3>
+<p class="texto">Chafing dishes con tapa animada y plato servido.</p>
+</div>
+<div class="tarjeta entra" style="--i: 3">
+<p class="grande" style="color: #b0482a">RA</p>
+<h3>Catálogo vivo</h3>
+<p class="texto">Buffet y dos tarjetas sobre la página impresa; las tapas se abren al tocarlas.</p>
+</div>
+<div class="tarjeta entra" style="--i: 4">
+<p class="grande" style="color: #b0482a">←</p>
+<h3>Navegación</h3>
+<p class="texto">Tres experiencias en cualquier orden y vuelta al inicio.</p>
+</div>
+</div>
+<p class="lead">Separar los datos del código facilitó los cambios, y probar en el celular fue tan importante como programar.</p>
+</section>
+<section id="gracias" class="oscuro">
+<div class="dos">
+<div class="col">
+<h1>¡Gracias!</h1>
+<p class="destacado">¿Preguntas?</p>
+<p class="lead">Iván Nicholson · Royer Girón · Ismael Mariano · Jan Camarena</p>
+</div>
+<div class="fila" style="gap: 32px">
+<div class="tarjeta entra" style="--i: 1; flex: 0 0 auto; width: 360px; align-items: center">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIzOTAiIGhlaWdodD0iMzkwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDM5djM5aC0zOXoiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTIgMGgxbTQgMGgzbTcgMGgxbTEgMGg3bS0zMyAxaDFtNSAwaDFtMSAwaDNtMSAwaDJtMiAwaDJtMSAwaDJtNSAwaDFtNSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgybTcgMGg1bTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDRtMSAwaDNtMSAwaDNtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoNm01IDBoMW0yIDBoMW01IDBoMW0tMzMgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yNSAxaDJtNSAwaDJtNSAwaDFtLTIyIDFoMW0xIDBoNG0xIDBoMW00IDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMm0xIDBoMW0tMzIgMWgybTIgMGgxbTMgMGgzbTEgMGgzbTIgMGgzbTEgMGgxbTEgMGgxbTQgMGgzbS0zMSAxaDJtNCAwaDFtMSAwaDJtMiAwaDFtMSAwaDNtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDVtLTMyIDFoMW01IDBoMW0yIDBoM20yIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMm0tMzIgMWg0bTIgMGgybTIgMGgxbTQgMGg1bTMgMGgybTEgMGgxbTQgMGgxbS0zMiAxaDFtMSAwaDFtMSAwaDJtMiAwaDNtMSAwaDNtMiAwaDJtNCAwaDJtMiAwaDFtMSAwaDFtLTI5IDFoM20xIDBoMm0xIDBoMW00IDBoMW01IDBoNG0zIDBoMm0xIDBoMW0tMjkgMWgxbTIgMGgxbTMgMGg0bTEgMGgxbTEgMGgzbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbS0zMSAxaDFtMyAwaDFtMSAwaDNtMiAwaDFtMSAwaDFtMSAwaDNtMyAwaDdtLTI3IDFoMm0yIDBoMm0yIDBoMW0xIDBoMW0yIDBoMm0xIDBoM20zIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgxbTIgMGgxbTEgMGgybTIgMGgxbTEgMGg0bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgybTEgMGgxbS0yOCAxaDFtMSAwaDRtMiAwaDNtMSAwaDFtMSAwaDJtMSAwaDFtMyAwaDFtMSAwaDRtLTMyIDFoM20zIDBoMW0yIDBoMW0yIDBoMW01IDBoMW01IDBoMW0yIDBoMW0xIDBoMW0yIDBoMW0tMzMgMWgzbTEgMGgybTEgMGgxbTEgMGgybTEgMGg0bTIgMGgybTIgMGgybTMgMGgzbS0zMCAxaDFtNSAwaDRtNCAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtNCAwaDJtLTMzIDFoMW0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW00IDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0tMzMgMWgybTMgMGg0bTEgMGgxbTIgMGgzbTIgMGgzbTEgMGg4bS0yMiAxaDNtMiAwaDNtMSAwaDFtNSAwaDJtMyAwaDFtMSAwaDJtLTMyIDFoN201IDBoMW0yIDBoMW0xIDBoNW0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMm0tMzIgMWgxbTUgMGgxbTEgMGgybTIgMGg2bTEgMGgxbTMgMGgybTMgMGgzbS0zMSAxaDFtMSAwaDNtMSAwaDFtMSAwaDdtNyAwaDdtMyAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoM20xIDBoNG0xIDBoMW0xIDBoM20yIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTQgMGgxbTEgMGgzbTEgMGg0bTIgMGgzbTEgMGgzbTEgMGgybS0zMyAxaDFtNSAwaDFtMSAwaDJtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMiAwaDdtLTMzIDFoN20yIDBoMW0yIDBoMm00IDBoMm0zIDBoMm0yIDBoMiIvPjwvZz48L3N2Zz4K" alt="Código QR de la página principal" style="width: 280px; height: 280px">
+<h3>La página</h3>
+<p class="texto" style="text-align: center">Recorrido, 3D y cotización</p>
+</div>
+<div class="tarjeta entra" style="--i: 2; flex: 0 0 auto; width: 360px; align-items: center">
+<img class="qr" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MzAiIGhlaWdodD0iNDMwIiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoMTApIj48cGF0aCBmaWxsPSIjZmJmN2VmIiBkPSJNMCAwaDQzdjQzaC00M3oiLz48cGF0aCBjbGFzcz0icXJsaW5lIiBzdHJva2U9IiMxNDM1MmIiIGQ9Ik0zIDMuNWg3bTEgMGgybTQgMGgxbTIgMGgxbTMgMGgzbTIgMGgxbTMgMGg3bS0zNyAxaDFtNSAwaDFtMSAwaDNtNSAwaDFtMSAwaDFtMSAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtNSAwaDFtLTM3IDFoMW0xIDBoM20xIDBoMW00IDBoMm0yIDBoMm0zIDBoNG0yIDBoM20xIDBoMW0xIDBoM20xIDBoMW0tMzcgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGg2bTEgMGgybTEgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTEgMGgzbTEgMGgxbS0zNyAxaDFtMSAwaDNtMSAwaDFtMyAwaDNtMSAwaDFtMyAwaDJtMiAwaDJtMSAwaDFtNCAwaDFtMSAwaDNtMSAwaDFtLTM3IDFoMW01IDBoMW0yIDBoMW0xIDBoMm0zIDBoMW0xIDBoNW0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoMW01IDBoMW0tMzcgMWg3bTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bS0yOCAxaDNtMSAwaDVtMSAwaDJtMSAwaDNtMiAwaDJtLTI4IDFoMW00IDBoM20yIDBoMm0xIDBoMW0xIDBoM20zIDBoMW0xIDBoMW00IDBoMW01IDBoMm0tMzYgMWgxbTIgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTEgMGgzbTEgMGgxbTMgMGg2bTMgMGgzbTEgMGgxbS0zNCAxaDFtMiAwaDNtMSAwaDJtMSAwaDJtMiAwaDFtMyAwaDFtNCAwaDRtMSAwaDFtMSAwaDFtMSAwaDNtLTM2IDFoMm0yIDBoMW0yIDBoMW0xIDBoNG01IDBoMm0xIDBoMm0yIDBoMW0xIDBoMW0xIDBoNG0tMzMgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTIgMGgxbTMgMGgxbTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgxbS0yNiAxaDFtMSAwaDEwbTEgMGgxbTQgMGgxbTIgMGg0bTEgMGgxbTIgMGgybS0zNiAxaDJtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtNCAwaDRtMSAwaDFtMyAwaDFtMSAwaDJtMiAwaDFtMSAwaDFtMiAwaDFtLTM3IDFoM20xIDBoMm0zIDBoMm0zIDBoMW01IDBoMW01IDBoMW0yIDBoNm0xIDBoMW0tMzUgMWgxbTEgMGgxbTEgMGgybTMgMGgxbTQgMGgzbTIgMGgxbTMgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgxbS0zNSAxaDNtMyAwaDFtMSAwaDhtMSAwaDRtMSAwaDJtMSAwaDNtMSAwaDFtMSAwaDFtLTMzIDFoMW0yIDBoMW0xIDBoMW0zIDBoMm0yIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20zIDBoMm0xIDBoMW01IDBoMW0tMzcgMWgxbTEgMGgxbTIgMGgxbTIgMGgzbTIgMGg0bTMgMGgxbTEgMGgxbTEgMGgxbTUgMGgybTMgMGgybS0zNyAxaDJtMSAwaDJtMSAwaDJtMSAwaDJtMSAwaDFtMSAwaDFtMSAwaDVtNCAwaDJtMiAwaDhtLTM3IDFoMW0yIDBoMm0zIDBoMm0xIDBoMW0xIDBoNG0yIDBoMW0zIDBoMW0yIDBoM20yIDBoMm0xIDBoMW0tMzIgMWgxbTEgMGgybTEgMGgybTUgMGgybTEgMGgxbTEgMGgxbTYgMGgxbTggMGgxbS0zNyAxaDFtMiAwaDFtOCAwaDJtMyAwaDJtOCAwaDFtMiAwaDJtMSAwaDFtMSAwaDFtLTM2IDFoMm0yIDBoMW0xIDBoMW0xIDBoMm0zIDBoMW0yIDBoMW0xIDBoMW00IDBoNG0xIDBoMW0xIDBoMm0tMzIgMWgxbTEgMGgxbTEgMGgxbTUgMGgzbTIgMGgxbTIgMGgxbTIgMGgxbTEgMGgxbTMgMGgzbS0zMCAxaDFtMiAwaDFtMSAwaDJtNCAwaDJtNCAwaDJtMSAwaDJtMyAwaDFtMSAwaDFtMiAwaDJtMSAwaDRtLTM3IDFoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoNG0xIDBoMW0xIDBoMm0zIDBoMW00IDBoMW0yIDBoNW0tMzcgMWgxbTIgMGgxbTEgMGgzbTEgMGgybTEgMGgxbTQgMGgzbTIgMGgybTEgMGgxMG0xIDBoMW0tMjkgMWg1bTEgMGgxbTEgMGg0bTEgMGgzbTEgMGgxbTIgMGgxbTMgMGgybTEgMGgxbS0zNiAxaDdtMSAwaDFtMSAwaDFtMyAwaDJtMSAwaDFtNSAwaDFtNCAwaDFtMSAwaDFtMSAwaDVtLTM3IDFoMW01IDBoMW0zIDBoMm0xIDBoMW0xIDBoMm0zIDBoMm0yIDBoMW0zIDBoMW0zIDBoMm0xIDBoMm0tMzcgMWgxbTEgMGgzbTEgMGgxbTMgMGgxbTEgMGgxbTEgMGgxbTEgMGg3bTEgMGg5bTEgMGgzbS0zNyAxaDFtMSAwaDNtMSAwaDFtMiAwaDFtMSAwaDJtMyAwaDNtMSAwaDFtMSAwaDFtMiAwaDRtMSAwaDFtMiAwaDFtMSAwaDFtLTM2IDFoMW0xIDBoM20xIDBoMW0zIDBoMW00IDBoMm0zIDBoMW0xIDBoM20xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0tMzcgMWgxbTUgMGgxbTEgMGg1bTMgMGgxbTYgMGgxbTIgMGgxbTEgMGg0bTEgMGgxbTIgMGgxbS0zNyAxaDdtMiAwaDFtNCAwaDFtMyAwaDNtMyAwaDFtMyAwaDNtMSAwaDJtMiAwaDEiLz48L2c+PC9zdmc+Cg==" alt="Código QR del catálogo vivo en realidad aumentada" style="width: 280px; height: 280px">
+<h3>La RA</h3>
+<p class="texto" style="text-align: center">Catálogo vivo</p>
+</div>
+</div>
+</div>
+</section>
+
+</div>
+<div id="controles"><button id="ant" aria-label="Anterior">‹</button><span id="contador"></span><button id="sig" aria-label="Siguiente">›</button></div>
+<script>
+const s = [...document.querySelectorAll('#escenario > section')];
+let n = Math.max(0, Math.min(s.length - 1, (parseInt(location.hash.slice(1)) || 1) - 1));
+function ajustar() {
+  const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+  const e = document.getElementById('escenario');
+  e.style.transform = `translate(${(innerWidth - 1920 * k) / 2}px, ${(innerHeight - 1080 * k) / 2}px) scale(${k})`;
+}
+function ir(i) {
+  n = Math.max(0, Math.min(s.length - 1, i));
+  s.forEach((x, j) => x.classList.toggle('activa', j === n));
+  document.getElementById('contador').textContent = (n + 1) + ' / ' + s.length;
+  history.replaceState(null, '', '#' + (n + 1));
+}
+addEventListener('resize', ajustar);
+addEventListener('keydown', e => {
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); ir(n + 1); }
+  if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); ir(n - 1); }
+  if (e.key === 'Home') ir(0);
+  if (e.key === 'End') ir(s.length - 1);
+  if (e.key === 'f') document.documentElement.requestFullscreen?.();
+});
+document.getElementById('ant').onclick = () => ir(n - 1);
+document.getElementById('sig').onclick = () => ir(n + 1);
+let x0 = null;
+addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+addEventListener('touchend', e => {
+  if (x0 === null) return;
+  const d = e.changedTouches[0].clientX - x0; x0 = null;
+  if (Math.abs(d) > 50) ir(n + (d < 0 ? 1 : -1));
+});
+ajustar(); ir(n);
+</script>
+</body>
+</html>
