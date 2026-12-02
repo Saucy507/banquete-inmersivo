@@ -1,7 +1,7 @@
 # Tablero de pendientes (MoSCoW)
 
 Proyecto: Del fogón al evento · Servicios de Alimentación de Chiriquí, S.A.
-Equipo: Iván Nicholson, Royer Girón, Jan Camarena
+Equipo: Iván Nicholson, Royer Girón, Jan Camarena, Ismael Mariano
 
 Los pendientes abiertos están como issues en GitHub: https://github.com/Saucy507/banquete-inmersivo/issues
 
