@@ -91,12 +91,12 @@ celular. Hallazgos corregidos:</p>
 <p>La primera versión del recorrido era una cocina <b>modelada en 3D</b> con figuras básicas. Se pidió que se viera
 como una cocina de la vida real, así que se cambió por <b>fotos 360° reales</b>:</p>
 <ol>
-  <li>Se buscaron fotos equirectangulares con licencia libre (CC0) en Poly Haven: una cocina («Blinds») y un salón de eventos («Warm Restaurant»). Son fotos de muestra, no del local del negocio.</li>
-  <li>Se redujeron a 4096 × 2048 px para que carguen en el celular y se corrigió el tono naranja de la cocina.</li>
+  <li>Se buscaron fotos equirectangulares con licencia libre. Primero se usó la cocina de una casa, pero se pidió una cocina donde se preparen banquetes, así que se cambió por la cocina industrial del restaurante escuela de Kehtna (Estonia), foto de Lauri Veerde en Wikimedia Commons (licencia CC BY-SA 4.0). El salón es «Warm Restaurant», de Poly Haven (CC0). Son fotos de muestra, no del local del negocio.</li>
+  <li>Se redujeron a unos 4000 × 2000 px para que carguen en el celular.</li>
   <li>Se ubicó cada punto sobre la foto (nevera, estufa, gabinetes, mesón y puertas) con sus ángulos <code>yaw</code> y <code>pitch</code> en <code>puntos.json</code>.</li>
   <li>Se mantuvieron el contador, la barra, el cursor de mirada y el fundido; en el salón se montó el buffet 3D sobre la foto.</li>
 </ol>
-<div class="fig"><img class="ancha" src="../capturas/09-foto360-cocina.jpg"><div class="cap">Figura 1. Foto 360° equirectangular de la cocina (2:1). A-Frame la envuelve en una esfera alrededor del visitante.</div></div>
+<div class="fig"><img class="ancha" src="../capturas/09-foto360-cocina.jpg"><div class="cap">Figura 1. Foto 360° equirectangular de la cocina industrial (2:1). A-Frame la envuelve en una esfera alrededor del visitante.</div></div>
 
 <h2 class="salto">Parte 2 · Guion de la exposición</h2>
 <p><b>Duración sugerida:</b> 12 a 15 minutos, más preguntas. Cada integrante habla unos 4 minutos y muestra en vivo su
@@ -123,7 +123,7 @@ falta leerlos palabra por palabra.</p>
   <div class="dice">Esta es la página de inicio. Arriba está la ruta en cinco pasos, y abajo las tres experiencias: el recorrido por la cocina, el buffet en 3D y el catálogo en realidad aumentada. Se pueden ver en cualquier orden y en cada pantalla está el botón «Inicio» para volver.</div>
 
   <p><b>d) Recorrido 360° (2 min)</b></p>
-  <div class="dice">Entramos a la cocina. Esto es una foto 360° real: si muevo el celular, la imagen me rodea como si estuviera parado ahí. Los puntos naranjas marcan cada parte: la nevera, donde se cuida la cadena de frío; la estufa y el horno, donde se cocina el arroz con pollo y se asa el pernil; los gabinetes de la despensa y la mesa donde se sirven las bandejas. Toco un punto, o lo miro un segundo y medio con este círculo, y aparece su información. Arriba se ve el avance: cuántos de los siete puntos llevo.</div>
+  <div class="dice">Entramos a la cocina. Esto es una foto 360° real: si muevo el celular, la imagen me rodea como si estuviera parado ahí. Los puntos naranjas marcan cada parte: las mesas refrigeradas, donde se cuida la cadena de frío; la estufa y el horno combinado, donde se cocina el arroz con pollo y se asa el pernil; los estantes con ollas de la despensa, y la mesa de emplatado, donde se sirven los platos en serie. Toco un punto, o lo miro un segundo y medio con este círculo, y aparece su información. Arriba se ve el avance: cuántos de los siete puntos llevo.</div>
   <div class="dice">Desde el despacho paso al salón del evento. Cambia la foto con un fundido suave para no marear, y aquí está el buffet montado en 3D sobre la foto real.</div>
 
   <p><b>e) Cómo funciona por dentro (40 s)</b></p>
@@ -131,7 +131,7 @@ falta leerlos palabra por palabra.</p>
 
   <p><b>Si el profesor pregunta…</b></p>
   <ul>
-    <li><b>¿La cocina es la del negocio?</b> No. Usamos fotos 360° reales de muestra con licencia libre (CC0, de Poly Haven); el sistema está listo para cambiarlas por fotos del local reemplazando un archivo.</li>
+    <li><b>¿La cocina es la del negocio?</b> No. Usamos una foto 360° real de una cocina industrial con licencia libre (CC BY-SA 4.0, de Lauri Veerde en Wikimedia Commons), como las cocinas donde se preparan banquetes; el sistema está listo para cambiarla por una foto del local reemplazando un archivo.</li>
     <li><b>¿Por qué web y no una app?</b> Porque el cliente la abre con un enlace desde cualquier celular, Android o iPhone, sin descargar nada.</li>
     <li><b>¿Qué es el cursor de mirada?</b> Un rayo que sale del centro de la vista; si se mantiene 1,5 s sobre un punto, cuenta como un toque. Sirve para visores donde no se puede tocar la pantalla.</li>
   </ul>

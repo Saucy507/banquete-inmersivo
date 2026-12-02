@@ -3,53 +3,53 @@
     "id": "entrada",
     "nombre": "Entrada",
     "zona": "cocina",
-    "yaw": 158,
-    "pitch": -4,
-    "mirar": 15,
+    "yaw": 48,
+    "pitch": 10,
+    "mirar": 48,
     "titulo": "Bienvenido a la cocina",
-    "texto": "Aquí se prepara cada banquete de principio a fin. Mira alrededor y toca los puntos naranjas, o usa los botones de abajo."
+    "texto": "Esta es una cocina industrial de banquetes: acero inoxidable, campanas de extracción y espacio para servir cientos de platos a la vez. Mira alrededor y toca los puntos naranjas, o usa los botones de abajo."
   },
   {
     "id": "nevera",
-    "nombre": "Nevera",
+    "nombre": "Refrigeración",
     "zona": "cocina",
-    "yaw": 106,
-    "pitch": -6,
-    "titulo": "Nevera y congelador",
-    "texto": "Pollo, cerdo para el pernil, verduras y papas se guardan en frío hasta el día de cocinar. Mantener la cadena de frío es la primera regla de higiene del servicio."
+    "yaw": -7.5,
+    "pitch": -27,
+    "titulo": "Mesas refrigeradas",
+    "texto": "Pollo, cerdo para el pernil, verduras y papas se guardan en cámaras y mesas refrigeradas hasta el momento de cocinar. Mantener la cadena de frío es la primera regla de higiene del servicio."
   },
   {
     "id": "estufas",
     "nombre": "Estufa y horno",
     "zona": "cocina",
-    "yaw": 14,
+    "yaw": 24,
     "pitch": -12,
-    "titulo": "Estufa y horno",
-    "texto": "En las hornillas se cocina el arroz con pollo en ollas grandes, y en el horno se asa el pernil. Para 200 invitados se cocina en varias tandas."
+    "titulo": "Estufas y horno combinado",
+    "texto": "En las estufas industriales se cocina el arroz con pollo en ollas grandes, y en el horno combinado se asa el pernil. Para 200 invitados se cocina en varias tandas bajo las campanas de extracción."
   },
   {
     "id": "despensa",
     "nombre": "Despensa",
     "zona": "cocina",
-    "yaw": 36,
-    "pitch": 22,
-    "titulo": "Gabinetes y despensa",
-    "texto": "Arroz, granos, condimentos y desechables. Todo se aparta por evento según el número de invitados que confirmó el cliente."
+    "yaw": -18,
+    "pitch": 3,
+    "titulo": "Ollas y despensa",
+    "texto": "En los estantes de acero están las ollas y bandejas de cada evento. Arroz, granos, condimentos y desechables se apartan según el número de invitados que confirmó el cliente."
   },
   {
     "id": "bandejas",
-    "nombre": "Mesa de bandejas",
+    "nombre": "Emplatado",
     "zona": "cocina",
-    "yaw": -45,
-    "pitch": -18,
-    "titulo": "Mesa de preparación",
-    "texto": "Sobre este mesón se sirve cada alimento en su propia bandeja de aluminio: arroz con pollo, pernil, ensalada de papa y tajadas. Se tapan y se rotulan con el nombre del evento."
+    "yaw": -90,
+    "pitch": -22,
+    "titulo": "Mesa de emplatado",
+    "texto": "Aquí el equipo prepara las bandejas y los platos en serie: arroz con pollo, pernil, ensalada de papa y tajadas. Cada bandeja se tapa y se rotula con el nombre del evento."
   },
   {
     "id": "despacho",
     "nombre": "Despacho",
     "zona": "cocina",
-    "yaw": -166,
+    "yaw": -170,
     "pitch": 0,
     "titulo": "Despacho hacia el evento",
     "texto": "Las bandejas tapadas salen en hieleras térmicas por esta puerta hacia el salón. Toca «Ir al salón» para ver el montaje."

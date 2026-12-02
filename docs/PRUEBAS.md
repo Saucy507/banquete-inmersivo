@@ -37,4 +37,5 @@ Adjuntar aquí la hoja que entregue el equipo probador.
 | H4 | Mayor | `visor.html` en celular vertical: el buffet salía cortado por los lados y el plato servido no se veía (la cámara estaba encuadrada para pantalla horizontal). | Corregido: la cámara se aleja según el ancho de la pantalla (función `encuadrar`). |
 | H5 | Menor | Recorrido, punto «Bandejas» en vertical: el letrero «Mesa de bandejas» queda cortado a los lados. | Pendiente (se lee girando el celular). |
 | H6 | Menor | `config.js` sin número de WhatsApp: el botón abre WhatsApp para elegir contacto. | Pendiente: poner el número del negocio. |
-| H7 | Mayor | El recorrido mostraba una cocina modelada en 3D; se pidió que fuera una cocina de la vida real. | Corregido: fotos 360° reales (Poly Haven, CC0) con los puntos colocados sobre la foto. |
+| H7 | Mayor | El recorrido mostraba una cocina modelada en 3D; se pidió que fuera una cocina de la vida real. | Corregido: fotos 360° reales (cocina industrial de Lauri Veerde, CC BY-SA 4.0; salón de Poly Haven, CC0) con los puntos colocados sobre la foto. |
+| H8 | Mayor | La foto 360° era de la cocina de una casa; se pidió una cocina donde se preparen banquetes. | Corregido: foto de una cocina industrial (Lauri Veerde, CC BY-SA 4.0) con los puntos reubicados. |
