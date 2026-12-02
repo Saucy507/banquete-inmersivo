@@ -90,7 +90,7 @@ AFRAME.registerComponent("etiqueta", {
     <a-entity id="camara" camera="fov: 72" position="0 1.6 0"
       look-controls="magicWindowTrackingEnabled: true; touchEnabled: true; mouseEnabled: true">
       <!-- Cursor de mirada: mantener 1,5 s sobre un punto para abrirlo -->
-      <a-entity id="mira" cursor="fuse: true; fuseTimeout: 1500; rayOrigin: entity" raycaster="objects: .punto; far: 12"
+      <a-entity id="mira" cursor="fuse: true; fuseTimeout: 1500; rayOrigin: entity" raycaster="objects: .objetivo.clickable; far: 12"
         position="0 0 -1" geometry="primitive: ring; radiusInner: 0.012; radiusOuter: 0.02"
         material="color: #f6efe2; shader: flat; opacity: 0.9; transparent: true"
         animation__fuse="property: scale; from: 1 1 1; to: 0.35 0.35 0.35; dur: 1500; startEvents: fusing"
@@ -119,13 +119,47 @@ function crearPunto(id, nombre, yaw, pitch, zonaPunto, alTocar) {
   const pos = direccion(yaw, pitch, R);
   // rotation: mira de frente al visitante (A-Frame usa el orden YXZ)
   const el = crear($("puntos"), "a-entity", { position: v(pos.x, pos.y, pos.z), rotation: v(pitch, -yaw, 0),
-    class: "clickable punto", "data-zona": zonaPunto });
+    class: "punto", "data-zona": zonaPunto });
   crear(el, "a-circle", { radius: 0.2, material: "color: #c4532d; shader: flat; opacity: 0.9; transparent: true",
     animation: "property: scale; from: 0.8 0.8 0.8; to: 1.1 1.1 1.1; dir: alternate; loop: true; dur: 800" });
   crear(el, "a-ring", { "radius-inner": 0.22, "radius-outer": 0.29, material: "color: #e8a33d; shader: flat" });
   crear(el, "a-entity", { etiqueta: "texto: " + nombre, position: "0 0.5 0" });
-  el.addEventListener("click", alTocar);
+  // Área de toque: un círculo invisible algo más grande que el punto. A-Frame solo detecta el toque
+  // en la entidad que tiene la figura, así que la clase «clickable» va aquí y no en el contenedor;
+  // el clic sube (burbujea) hasta el contenedor, que es quien lleva al punto.
+  const area = crear(el, "a-circle", { radius: 0.5, class: "clickable objetivo", position: "0 0.1 0.01",
+    material: "shader: flat; transparent: true; opacity: 0; depthWrite: false" });
+  area.addEventListener("loaded", refrescarToques);
+  el.addEventListener("click", (e) => {
+    // El cursor de mirada queda centrado en el punto al que acabas de llegar; sin esto lo volvía
+    // a «tocar» cada 1,5 s y reabría su panel encima de los demás círculos.
+    const porMirada = e.detail && e.detail.cursorEl && e.detail.cursorEl.id === "mira";
+    if (porMirada && id === actual) return;
+    alTocar();
+  });
   return el;
+}
+
+// Vuelve a leer qué se puede tocar (cursor del dedo o del mouse) y qué se puede mirar (cursor de mirada)
+function refrescarToques() {
+  [$("escena"), $("mira")].forEach(el => { const rc = el.components && el.components.raycaster; if (rc) rc.refreshObjects(); });
+}
+
+// Gira la vista suavemente hasta el ángulo destino, para que se note que el punto te lleva
+let giro = null;
+function girarA(destino, ms) {
+  if (giro) cancelAnimationFrame(giro);
+  const inicio = rig.object3D.rotation.y;
+  let delta = destino - inicio;
+  delta = Math.atan2(Math.sin(delta), Math.cos(delta));   // el camino más corto
+  if (!ms) { rig.object3D.rotation.y = inicio + delta; return; }
+  const t0 = performance.now();
+  const paso = (t) => {
+    const k = Math.min(1, (t - t0) / ms), suave = 1 - Math.pow(1 - k, 3);
+    rig.object3D.rotation.y = inicio + delta * suave;
+    if (k < 1) giro = requestAnimationFrame(paso); else giro = null;
+  };
+  giro = requestAnimationFrame(paso);
 }
 
 function crearPuntos() {
@@ -164,9 +198,11 @@ function ponerZona(z) {
   document.querySelectorAll(".punto").forEach(el => {
     const ver = el.dataset.zona === z;
     el.object3D.visible = ver;
-    el.classList.toggle("clickable", ver);
+    el.querySelectorAll(".objetivo").forEach(h => h.classList.toggle("clickable", ver));
   });
-  [$("escena"), $("mira")].forEach(el => { const rc = el.components && el.components.raycaster; if (rc) rc.refreshObjects(); });
+  // Las tapas del buffet solo se pueden tocar en el salón (en la cocina están ocultas)
+  $("montaje").querySelectorAll(".tapa").forEach(t => t.classList.toggle("clickable", z === "salon"));
+  refrescarToques();
 }
 
 function irA(id) {
@@ -179,7 +215,7 @@ function irA(id) {
     if (cambiaZona) ponerZona(p.zona);
     // Gira la vista para que el punto quede al frente, compensando hacia dónde mira la cámara
     const mirar = (typeof p.mirar === "number") ? p.mirar : p.yaw;
-    rig.object3D.rotation.y = THREE.MathUtils.degToRad(-mirar) - camara.object3D.rotation.y;
+    girarA(THREE.MathUtils.degToRad(-mirar) - camara.object3D.rotation.y, cambiaZona ? 0 : 600);
     actual = id;
     visitados.add(id);
     actualizarHud();
@@ -213,6 +249,16 @@ montarBuffet();
 fetch("puntos.json").then(r => r.json()).then(datos => {
   PUNTOS = datos; crearPuntos(); crearBarra(); ponerZona("cocina"); actualizarHud();
 }).catch(() => { $("iniciar").textContent = "No se pudieron cargar los puntos"; });
+$("escena").addEventListener("loaded", () => {
+  refrescarToques();
+  // Con mouse, un clic rápido llegaba antes de que la escena supiera qué hay bajo el puntero
+  // y no pasaba nada. Antes del clic se actualiza la posición y se revisa qué se está tocando.
+  const escena = $("escena");
+  escena.canvas.addEventListener("mousedown", (e) => {
+    const cursor = escena.components.cursor, rc = escena.components.raycaster;
+    if (cursor && rc) { cursor.onMouseMove(e); rc.checkIntersections(); }
+  }, true);
+});
 window.irA = irA;
 }
 </script>
