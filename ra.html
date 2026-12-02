@@ -9,10 +9,15 @@
 <link rel="stylesheet" href="estilos.css">
 <style>
 body{background:#000}
+/* El video de la cámara es más ancho que la pantalla: sin esto el iPhone se desplaza o se aleja */
+html,body{width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:manipulation}
+body{position:fixed;inset:0}
 .hint{bottom:calc(84px + env(safe-area-inset-bottom,0px));top:auto}
 .marco{position:fixed;z-index:41;left:50%;top:46%;transform:translate(-50%,-50%);width:min(62vw,300px);aspect-ratio:3/4;
   border:3px dashed rgba(246,239,226,.8);border-radius:14px;pointer-events:none}
 .tarjeta a{color:var(--azafran)}
+.ios-nota{background:rgba(232,163,61,.14);border-left:4px solid var(--azafran);border-radius:8px;padding:10px 12px;font-size:15px}
+#tocar{background:rgba(10,24,19,.55);cursor:pointer}
 </style>
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/aframe@1.5.0/dist/aframe-v1.5.0.min.js"></script>
@@ -33,6 +38,8 @@ body{background:#000}
       <li>Toca cada tapa para abrirla y ver la comida.</li>
     </ol>
     <p>¿No tienes el catálogo? <a href="assets/marcador/marcador.png" target="_blank" rel="noopener">Abre la página</a> en otra pantalla o imprímela.</p>
+    <!-- Aviso para iPhone cuando el QR se abrió dentro de otra app (Instagram, Facebook, Google…) -->
+    <p class="ios-nota" id="nota-app" hidden>Estás dentro de otra app y aquí la cámara no funciona. Toca <b>···</b> o <b>Compartir</b> y elige <b>Abrir en Safari</b>. Lo más fácil: escanea el QR con la app <b>Cámara</b> del iPhone.</p>
     <div class="acciones">
       <button class="boton-principal" id="activar">Activar cámara</button>
       <a class="boton boton-suave" href="visor.html">Ver en 3D sin cámara</a>
@@ -48,10 +55,16 @@ body{background:#000}
   <div class="tarjeta">
     <h2>No se pudo abrir la cámara</h2>
     <p id="error-motivo">El permiso de cámara fue negado o la cámara no está disponible.</p>
-    <ol>
+    <ol id="pasos-android">
       <li>Toca el candado junto a la dirección y permite la <b>Cámara</b>.</li>
       <li>Cierra otras apps que estén usando la cámara.</li>
       <li>Vuelve a intentarlo.</li>
+    </ol>
+    <ol id="pasos-ios" hidden>
+      <li>En Safari, toca <b>aA</b> (o el ícono a la izquierda de la dirección) › <b>Configuración del sitio web</b> › <b>Cámara</b> › <b>Permitir</b>.</li>
+      <li>Si no aparece: <b>Ajustes</b> del iPhone › <b>Apps</b> › <b>Safari</b> › <b>Cámara</b> › <b>Preguntar</b> o <b>Permitir</b>.</li>
+      <li>Si abriste el QR desde Instagram, Facebook u otra app, ábrelo en <b>Safari</b>.</li>
+      <li>Vuelve a esta página y toca «Reintentar».</li>
     </ol>
     <div class="acciones">
       <button class="boton-principal" id="reintentar">Reintentar</button>
@@ -60,6 +73,9 @@ body{background:#000}
     </div>
   </div>
 </div>
+
+<!-- iPhone en modo de bajo consumo: la cámara puede quedar en pausa hasta que el usuario toque -->
+<div class="capa" id="tocar" hidden><div class="tarjeta"><h2>Toca para ver la cámara</h2><p>Tu iPhone pausó el video de la cámara. Toca en cualquier parte para continuar.</p></div></div>
 
 <div class="marco" id="marco" hidden></div>
 <div class="aviso hint" id="hint" hidden>Apunta a la página del catálogo</div>
@@ -121,10 +137,50 @@ function mostrarError(motivo) {
 
 function sistema() { return escena.systems["mindar-image-system"]; }
 
-function iniciar() {
+// ---- Compatibilidad con iPhone ----
+const ua = navigator.userAgent || "";
+const esIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const enOtraApp = /FBAN|FBAV|FB_IAB|Instagram|Line\/|GSA\/|Snapchat|musical_ly|TikTok|Twitter|LinkedInApp|Pinterest/i.test(ua);
+if (esIOS) { $("pasos-android").hidden = true; $("pasos-ios").hidden = false; }
+if (esIOS && enOtraApp) $("nota-app").hidden = false;
+
+// Pide la cámara dentro del toque del usuario (iOS lo exige) y explica el error exacto.
+async function pedirCamara() {
+  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: "environment" } });
+  s.getTracks().forEach(t => t.stop());
+}
+function motivoError(e) {
+  const n = e && e.name;
+  if (n === "NotAllowedError" || n === "SecurityError") return esIOS
+    ? "El iPhone no dio permiso para la cámara. Sigue estos pasos y vuelve a intentarlo."
+    : "El permiso de cámara fue negado.";
+  if (n === "NotFoundError" || n === "OverconstrainedError") return "No se encontró una cámara trasera en este dispositivo.";
+  if (n === "NotReadableError" || n === "AbortError") return "Otra app está usando la cámara. Ciérrala y vuelve a intentarlo.";
+  return "No se pudo abrir la cámara.";
+}
+
+// iOS en modo de bajo consumo puede dejar el video en pausa: lo reanudamos con un toque.
+function videoCamara() { return [...document.querySelectorAll("video")].find(v => v.srcObject); }
+function asegurarVideo() {
+  const v = videoCamara(); if (!v) return;
+  v.muted = true; v.playsInline = true; v.setAttribute("playsinline", ""); v.setAttribute("webkit-playsinline", "");
+  const p = v.play();
+  if (p && p.catch) p.catch(() => { $("tocar").hidden = false; });
+  setTimeout(() => { if (v.paused) $("tocar").hidden = false; }, 1200);
+}
+$("tocar").addEventListener("click", () => {
+  const v = videoCamara();
+  if (v) v.play().then(() => { $("tocar").hidden = true; }).catch(() => {});
+  else $("tocar").hidden = true;
+});
+
+async function iniciar() {
   $("intro").hidden = true; $("error").hidden = true; $("cargando").hidden = false; listo = false;
   if (!window.isSecureContext) return mostrarError("La cámara solo funciona en páginas seguras (https://). Abre la experiencia desde su enlace publicado.");
-  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return mostrarError("Este navegador no permite usar la cámara. Prueba con Chrome en Android o Safari en iPhone.");
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return mostrarError(esIOS
+    ? "Este navegador no permite usar la cámara. Abre la página en Safari (iOS 14.3 o más reciente)."
+    : "Este navegador no permite usar la cámara. Prueba con Chrome en Android o Safari en iPhone.");
+  try { await pedirCamara(); } catch (e) { return mostrarError(motivoError(e)); }
   clearTimeout(temporizador);
   temporizador = setTimeout(() => { if (!listo) { try { sistema().stop(); } catch (e) {} mostrarError("La cámara tardó demasiado en responder."); } }, 20000);
   const arrancar = () => { try { sistema().start(); } catch (e) { mostrarError("No se pudo iniciar la realidad aumentada."); } };
@@ -134,7 +190,10 @@ function iniciar() {
 escena.addEventListener("arReady", () => {
   listo = true; clearTimeout(temporizador);
   $("cargando").hidden = true; $("marco").hidden = false; $("hint").hidden = false; $("barra").hidden = false;
+  asegurarVideo();
 });
+// Al volver a la pestaña (por ejemplo, después de ir a Ajustes), iOS pausa el video: lo reanudamos.
+document.addEventListener("visibilitychange", () => { if (!document.hidden && listo) asegurarVideo(); });
 escena.addEventListener("arError", () => mostrarError());
 $("objetivo").addEventListener("targetFound", () => { $("marco").hidden = true; $("hint").hidden = true; });
 $("objetivo").addEventListener("targetLost", () => { $("marco").hidden = false; $("hint").hidden = false; });
